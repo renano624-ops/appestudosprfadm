@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRF Command — Estudo Estratégico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="top-hud">
+    <div class="hud-inner">
+      <div class="hud-left">
+        <button class="mini-avatar-btn" onclick="switchTab('wardrobe')" title="Abrir Avatar & Vestiário">
+          <div id="hud-mini-avatar" class="fill-box"></div>
+          <span id="hud-lvl" class="lvl-pill">1</span>
+        </button>
+        <div class="hud-identity">
+          <div class="hud-name-row">
+            <span id="hud-op-label" class="op-name">Operador</span>
+            <button onclick="openNameEditor()" class="btn-edit-inline" title="Editar nome do operador">✏️ Editar</button>
+            <span id="hud-rank" class="chip-soft">Candidato Civil</span>
+            <button onclick="switchTab('titles')" id="hud-title" class="chip-title" title="Trocar Título de Maestria">🏅 Amador</button>
+          </div>
+          <div class="xp-row">
+            <div class="xp-track"><div id="hud-xp-fill" class="xp-fill"></div></div>
+            <span id="hud-xp-text" class="xp-text">0 / 250 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span id="hud-booster" class="hud-chip chip-boost" style="display:none">⚡ XP 2x</span>
+        <button onclick="switchTab('wardrobe')" class="hud-chip chip-gold" title="Créditos PRF">
+          🪙 <span id="hud-credits">100</span>
+        </button>
+        <div class="hud-chip" title="Dias seguidos de estudo">
+          🔥 <span id="hud-streak">0d</span>
+        </div>
+        <button id="btn-theme" onclick="toggleTheme()" class="btn-icon" title="Alternar Modo Claro / Escuro">☀️ Claro</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">🎯 Hoje</button>
+        <button class="nav-btn" data-tab="study" onclick="switchTab('study')">⏱️ Estudar</button>
+        <button class="nav-btn" data-tab="raiox" onclick="switchTab('raiox')">📊 Edital & Raio-X</button>
+        <button class="nav-btn" data-tab="revisions" onclick="switchTab('revisions')">
+          🧠 Revisões <span id="nav-rev-pill" class="nav-pill" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" data-tab="missions" onclick="switchTab('missions')">
+          🎖️ Missões & Passe <span id="nav-bp-pill" class="nav-pill gold" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" data-tab="titles" onclick="switchTab('titles')">🏅 Títulos</button>
+        <button class="nav-btn" data-tab="wardrobe" onclick="switchTab('wardrobe')">🪖 Avatar & Loja</button>
+        <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">📈 Progresso & Dados</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section id="tab-today" class="tab-panel active">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">O que estudar agora</h1>
+          <p class="page-sub">Trilha inteligente: respeita pré-requisitos da base e prioriza maior incidência estatística.</p>
+        </div>
+        <button onclick="simulateDemo()" class="btn btn-ghost btn-sm">⚡ Simular Demo</button>
+      </div>
+
+      <div class="card card-accent" style="margin-bottom:24px">
+        <div class="row-between" style="margin-bottom:12px">
+          <div class="tags-row">
+            <span class="badge badge-accent">🎯 Próximo Passo Ótimo</span>
+            <span id="rec-prereq-badge" class="badge prereq-unlocked">🔓 Base Liberada</span>
+            <span id="rec-tier" class="badge tier-S">Tier S</span>
+          </div>
+          <span id="rec-score" class="meta-strong">Score: --</span>
+        </div>
+
+        <div class="tags-row" style="margin-bottom:6px">
+          <span id="rec-subj" class="subj-label">--</span>
+          <span id="rec-sample" class="meta-muted"></span>
+        </div>
+
+        <h2 id="rec-topic" class="hero-topic">Carregando...</h2>
+        <p id="rec-reason" class="body-muted" style="margin-bottom:14px"></p>
+
+        <div id="rec-subtopics-box" class="callout" style="margin-bottom:18px"></div>
+
+        <div class="actions-row">
+          <button onclick="launchRecommended()" class="btn btn-primary">▶ Iniciar Sessão Agora</button>
+          <button onclick="switchTab('raiox')" class="btn btn-ghost">Ver Árvore de Pré-Requisitos</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3 class="card-title">Próximos 5 passos liberados</h3>
+          <p class="card-sub">Apenas tópicos com a base desbloqueada competem nesta fila.</p>
+        </div>
+        <div id="attack-queue" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="tab-study" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Sessão de Foco</h1>
+          <p class="page-sub">Cronometre seu tempo líquido e registre questões no padrão Cebraspe (1 errada anula 1 certa).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card timer-card">
+          <div class="row-between" style="margin-bottom:16px">
+            <span class="card-title">⏱️ Cronômetro</span>
+            <div class="seg-group">
+              <button class="seg-btn" data-tmode="25" onclick="setTimerMode('25')">25m</button>
+              <button class="seg-btn active" data-tmode="50" onclick="setTimerMode('50')">50m</button>
+              <button class="seg-btn" data-tmode="free" onclick="setTimerMode('free')">Livre</button>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <div id="timer-display" class="timer-digits">50:00</div>
+            <div id="timer-sub" class="card-sub" style="margin-top:6px">Pronto para iniciar</div>
+          </div>
+
+          <div class="actions-row" style="justify-content:center;margin-top:16px">
+            <button id="btn-timer-toggle" onclick="toggleTimer()" class="btn btn-green">▶ Iniciar</button>
+            <button onclick="resetTimer()" class="btn btn-ghost">↺ Zerar</button>
+            <button onclick="pullTimerMinutes()" class="btn btn-primary">✔ Puxar Minutos</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:14px">Registrar Estudo</h3>
+          <form onsubmit="submitSession(event)" class="stack">
+            <div class="field">
+              <label>Disciplina (11 Frentes)</label>
+              <select id="log-subject" onchange="onLogSubjectChange()"></select>
+            </div>
+
+            <div class="field">
+              <label>Tópico Sequencial</label>
+              <select id="log-topic" onchange="updateSessionPreview()"></select>
+              <div id="log-prereq-hint" class="prereq-hint"></div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Minutos Líquidos</label>
+                <input type="number" id="log-min" min="1" max="600" value="50" oninput="updateSessionPreview()" required />
+              </div>
+              <div class="field">
+                <label>Tipo de Estudo</label>
+                <select id="log-type" onchange="updateSessionPreview()">
+                  <option value="Questões Cebraspe">Questões Cebraspe</option>
+                  <option value="Teoria">Teoria / Lei Seca</option>
+                  <option value="Revisão">Revisão Ativa</option>
+                  <option value="Redação">Entrega de Redação</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sub-box">
+              <div class="row-between" style="margin-bottom:10px">
+                <span class="mini-label">Nota Líquida Cebraspe</span>
+                <span id="log-net-badge" class="meta-strong">Líq: 0 (0%)</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label class="txt-green">✔ Certas</label>
+                  <input type="number" id="log-right" min="0" max="500" value="0" oninput="updateSessionPreview()" />
+                </div>
+                <div class="field">
+                  <label class="txt-red">✖ Erradas (−1)</label>
+                  <input type="number" id="log-wrong" min="0" max="500" value="0" oninput="updateSessionPreview()" />
+                </div>
+              </div>
+            </div>
+
+            <div id="essay-field-wrap" class="sub-box callout-accent" style="display:none">
+              <div class="field">
+                <label>✍️ Nota da Redação (0 a 30)</label>
+                <input type="number" id="log-essay-score" min="0" max="30" step="0.5" placeholder="Ex: 24.5" oninput="updateSessionPreview()" />
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="log-done" onchange="updateSessionPreview()" />
+              <span>Concluir base deste tópico (desbloqueia próximo tópico +100 XP)</span>
+            </label>
+
+            <div class="reward-preview row-between">
+              <div>
+                <div class="mini-label">Recompensa Prevista</div>
+                <div id="log-mult-info" class="card-sub">Multiplicadores aplicados</div>
+              </div>
+              <div style="text-align:right">
+                <div id="log-xp-prev" class="xp-preview">+0 XP</div>
+                <div id="log-cr-prev" class="cr-preview">+0 C</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:12px">✔ Salvar Sessão</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-raiox" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Edital & Raio-X Estratégico</h1>
+          <p class="page-sub">Lista limpa apenas com os tópicos principais, ordem de pré-requisitos e incidência estatística.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div id="raiox-subj-pills" class="pill-tabs"></div>
+        <div id="raiox-tier-pills" class="pill-tabs" style="margin-bottom:0"></div>
+      </div>
+
+      <div id="raiox-subject-header" class="card" style="margin-bottom:16px"></div>
+      <div id="raiox-topics-list" class="stack"></div>
+    </section>
+
+    <section id="tab-revisions" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Revisões Espaçadas</h1>
+          <p class="page-sub">Ciclos automáticos de 24h, 7d, 15d e 30d conforme o Tier do tópico (+50 XP e +25 C por revisão).</p>
+        </div>
+        <select id="rev-filter" onchange="renderRevisions()" class="select-compact">
+          <option value="due">Vencidas / Hoje</option>
+          <option value="pending">Todas Pendentes</option>
+          <option value="done">Concluídas</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div id="rev-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section id="tab-missions" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Missões & Passe de Batalha</h1>
+          <p class="page-sub">Complete metas diárias e suba pelos 30 níveis da Temporada Pré-Edital PRF.</p>
+        </div>
+        <button onclick="claimAllBP()" class="btn btn-primary">🎁 Resgatar Tudo do Passe</button>
+      </div>
+
+      <div class="card" style="margin-bottom:24px">
+        <div class="section-head">
+          <h3 class="card-title">Missões Ativas</h3>
+          <p class="card-sub">Bônus extras de XP e Créditos PRF.</p>
+        </div>
+        <div id="missions-grid" class="grid-2"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:14px">
+          <div>
+            <h3 class="card-title">Passe de Batalha — 30 Níveis</h3>
+            <p id="bp-xp-label" class="card-sub">0 XP Total</p>
+          </div>
+          <span id="bp-lvl-label" class="badge badge-accent" style="font-size:0.85rem;padding:5px 12px">Nível 1 / 30</span>
+        </div>
+        <div class="pbar" style="margin-bottom:18px;height:10px">
+          <div id="bp-bar" class="pbar-fill" style="width:3%"></div>
+        </div>
+        <div id="bp-track" class="bp-track"></div>
+      </div>
+    </section>
+
+    <section id="tab-titles" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Títulos & Maestria</h1>
+          <p class="page-sub">11 trilhas com 6 níveis cada, evoluindo por entregas, questões, nota líquida e constância.</p>
+        </div>
+        <div id="titles-equipped-banner" class="chip-title" style="padding:7px 14px;font-size:0.84rem">Equipado: --</div>
+      </div>
+      <div id="titles-grid" class="grid-2"></div>
+    </section>
+
+    <section id="tab-wardrobe" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Avatar 2D & Intendência PRF</h1>
+          <p class="page-sub">Personalize fardamento, equipamentos, distintivos, viaturas e cenários em 2D.</p>
+        </div>
+        <span class="hud-chip chip-gold">🪙 <span id="wardrobe-credits">0</span> Créditos</span>
+      </div>
+
+      <div class="grid-wardrobe">
+        <div class="card sticky-panel">
+          <div class="row-between" style="margin-bottom:12px">
+            <span class="card-title">Palco do Operador</span>
+            <span id="wardrobe-title-tag" class="card-sub">🏅 Amador</span>
+          </div>
+          <div id="wardrobe-stage" class="avatar-stage"></div>
+          <div id="wardrobe-loadout" class="loadout-grid" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <div id="wardrobe-cats" class="pill-tabs"></div>
+          <div id="wardrobe-grid" class="form-grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-progress" class="tab-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Progresso & Dados</h1>
+          <p class="page-sub">Métricas consolidadas, constância de estudos e gerenciamento de backup.</p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:20px">
+        <div class="card kpi-card">
+          <div class="card-sub">Horas Líquidas</div>
+          <div id="an-hours" class="kpi-val">0h 00m</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="card-sub">Nota Líquida Global</div>
+          <div id="an-net" class="kpi-val txt-cyan">--%</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="card-sub">Cobertura do Edital</div>
+          <div id="an-cov" class="kpi-val txt-gold">0%</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="card-sub">Previsão de Fechamento</div>
+          <div id="an-forecast" class="kpi-val txt-green" style="font-size:1.35rem">--</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <div class="card">
+          <div class="section-head">
+            <h3 class="card-title">Nota Líquida Cebraspe por Disciplina</h3>
+            <p class="card-sub">(Certas − Erradas) / Total de questões</p>
+          </div>
+          <div id="svg-net-chart" style="overflow-x:auto"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 class="card-title">Heatmap de Consistência (12 Semanas)</h3>
+            <p id="hm-info" class="card-sub">Passe o mouse ou toque em um dia para ver os minutos líquidos.</p>
+          </div>
+          <div style="overflow-x:auto;padding-bottom:6px">
+            <div id="heatmap-grid" class="heatmap-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3 class="card-title">Backup & Controle de Dados</h3>
+          <p class="card-sub">Seus dados ficam salvos automaticamente neste navegador.</p>
+        </div>
+        <div class="grid-4">
+          <button onclick="exportJSON()" class="btn btn-ghost">⬇️ Exportar JSON</button>
+          <label class="btn btn-ghost" style="cursor:pointer">
+            ⬆️ Importar JSON
+            <input type="file" accept=".json" onchange="importJSON(event)" style="display:none" />
+          </label>
+          <button onclick="simulateDemo()" class="btn btn-ghost">⚡ Carregar Demo</button>
+          <button onclick="openResetModal()" class="btn btn-danger">🗑️ Resetar Tudo</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal-name" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="font-size:1.15rem;font-weight:900;margin-bottom:6px">Nome do Operador</h3>
+      <p class="body-muted" style="margin-bottom:14px">Será exibido no formato <strong>Operador Nome</strong>.</p>
+      <form onsubmit="saveOperatorName(event)" class="stack">
+        <input type="text" id="input-op-name" maxlength="28" placeholder="Digite seu nome" />
+        <div class="actions-row" style="justify-content:center;margin-top:4px">
+          <button type="button" onclick="closeModal('modal-name')" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-celebrate" class="modal-backdrop">
+    <div class="modal-box">
+      <div id="cel-icon" style="font-size:3rem;margin-bottom:8px">🎖️</div>
+      <div id="cel-badge" class="badge badge-accent" style="margin-bottom:10px">CONQUISTA</div>
+      <h2 id="cel-title" style="font-size:1.45rem;font-weight:900;margin-bottom:8px">LEVEL UP!</h2>
+      <p id="cel-desc" class="body-muted" style="margin-bottom:20px"></p>
+      <button onclick="closeModal('modal-celebrate')" class="btn btn-primary" style="width:100%">Continuar ▶</button>
+    </div>
+  </div>
+
+  <div id="modal-reset" class="modal-backdrop">
+    <div class="modal-box modal-danger">
+      <div style="font-size:2.4rem;margin-bottom:8px">⚠️</div>
+      <h3 style="font-size:1.2rem;font-weight:900;margin-bottom:8px">Resetar Todos os Dados?</h3>
+      <p class="body-muted" style="margin-bottom:20px">Isso apagará sessões, XP, Passe de Batalha, Títulos, Créditos e Revisões. Exporte um backup antes se desejar manter o histórico.</p>
+      <div class="actions-row" style="justify-content:center">
+        <button onclick="closeModal('modal-reset')" class="btn btn-ghost">Cancelar</button>
+        <button onclick="confirmReset()" class="btn btn-danger-solid">Sim, Zerar Tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

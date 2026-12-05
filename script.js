@@ -58,9 +58,6 @@ const CAREER_RANKS = [
 
 // =========================================================================
 // 3. SYLLABUS CALIBRATED WITH SIMULADO PRF (60Q OBJ + DISCURSIVA) & CEBRASPE
-//    Objective: Gerais 40% (Port 12q, Ética 6q, RLM 6q) | Específicos 60% (6q each)
-//    Total Exam Weights (sum = 100): Port 17, Red 14, DAdm 9, DCon 9, Adm 9,
-//    Arq 9, Info 9, Ética 8, RLM 7, Leg PRF II 6, Leg PRF I 3
 // =========================================================================
 function buildSubjects() {
   const mk = (id, name, tier, pct = 0, sample = 0, prereqIds = [], subs = [], simQ = 0) => ({
@@ -309,7 +306,11 @@ const CATALOG = [
   { id: 'bg_anprf', cat: 'bg', name: 'Pátio da Universidade Corporativa PRF', rarity: 'incomum', price: 140, bp: 2 },
   { id: 'bg_posto', cat: 'bg', name: 'Unidade Operacional BR-101', rarity: 'raro', price: 300, bp: 7 },
   { id: 'bg_brasilia', cat: 'bg', name: 'Sede Nacional PRF — Brasília/DF', rarity: 'epico', price: 520, bp: 13 },
-  { id: 'bg_hangar', cat: 'bg', name: 'Hangar Divisão de Operações Aéreas', rarity: 'lendario', price: 920, bp: 21 }
+  { id: 'bg_hangar', cat: 'bg', name: 'Hangar Divisão de Operações Aéreas', rarity: 'lendario', price: 920, bp: 21 },
+
+  { id: 'bd_streak7', cat: 'badge', name: 'Insígnia Constância 7 Dias', rarity: 'raro', price: 0, bp: 0, streakReq: 7 },
+  { id: 'hd_streak14', cat: 'head', name: 'Visor Tático Constância 14 Dias', rarity: 'epico', price: 0, bp: 0, streakReq: 14 },
+  { id: 'bg_streak30', cat: 'bg', name: 'Base Elite Constância 30 Dias', rarity: 'mitico', price: 0, bp: 0, streakReq: 30 }
 ];
 
 const BATTLE_PASS = Array.from({ length: 30 }, (_, i) => {
@@ -331,6 +332,9 @@ function createDefaultState() {
   return {
     operatorName: '',
     xp: 0, credits: 100, xpBoosterLeft: 0,
+    shields: 1,
+    shieldedDays: [],
+    shieldRewardDates: [],
     equippedTitle: { subjId: 'port', rankIdx: 0 },
     unlockedTitleRanks: unlocked,
     owned: ['out_paisano', 'hd_none', 'bd_est', 'wp_book', 'vh_foot', 'bg_quarto'],
@@ -356,6 +360,9 @@ function loadState() {
       return {
         ...d, ...p,
         operatorName: typeof p.operatorName === 'string' ? p.operatorName.trim() : d.operatorName,
+        shields: typeof p.shields === 'number' ? Math.min(3, Math.max(0, p.shields)) : 1,
+        shieldedDays: Array.isArray(p.shieldedDays) ? p.shieldedDays : [],
+        shieldRewardDates: Array.isArray(p.shieldRewardDates) ? p.shieldRewardDates : [],
         equipped: { ...d.equipped, ...(p.equipped || {}) },
         subjects: p.subjects?.length ? p.subjects : d.subjects
       };
@@ -374,6 +381,9 @@ function loadState() {
         xp: p.xp || 0,
         credits: typeof p.credits === 'number' ? p.credits : 100,
         xpBoosterLeft: p.xpBoosterLeft || 0,
+        shields: typeof p.shields === 'number' ? Math.min(3, Math.max(0, p.shields)) : 1,
+        shieldedDays: Array.isArray(p.shieldedDays) ? p.shieldedDays : [],
+        shieldRewardDates: Array.isArray(p.shieldRewardDates) ? p.shieldRewardDates : [],
         equippedTitle: p.equippedTitle || d.equippedTitle,
         unlockedTitleRanks: { ...d.unlockedTitleRanks, ...(p.unlockedTitleRanks || {}) },
         owned: p.owned || d.owned,
@@ -407,14 +417,16 @@ function saveOperatorName(e) {
 }
 
 // =========================================================================
-// 6. CEBRASPE (C/E) STUDY TRAIL ENGINE:
-//    PREREQUISITES + GLOBAL EXAM SHARE + SAMPLE + DAG UNLOCK VALUE + CYCLE
+// 6. CEBRASPE (C/E) STUDY TRAIL ENGINE + CONSISTENCY SHIELDS
 // =========================================================================
 const toKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const todayKey = () => toKey(new Date());
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const fmtBR = k => k ? k.split('-').reverse().join('/') : '--';
 const diffDays = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+
+const DAILY_MIN_GOAL = 30;
+const MAX_SHIELDS = 3;
 
 function getLevelInfo(xp) {
   let cur = BATTLE_PASS[0], nxt = BATTLE_PASS[1];
@@ -427,13 +439,80 @@ function getLevelInfo(xp) {
   return { lvl: cur.lvl, nxtXp: nxt ? nxt.xpReq : cur.xpReq, pct, rank, isMax: !nxt };
 }
 
+function getDayMinutes(dayKey) {
+  return state.sessions
+    .filter(s => s.date.slice(0, 10) === dayKey)
+    .reduce((acc, x) => acc + x.min, 0);
+}
+
+function isDayValidForStreak(dayKey) {
+  return getDayMinutes(dayKey) >= DAILY_MIN_GOAL || (state.shieldedDays || []).includes(dayKey);
+}
+
 function getStreak() {
-  const days = new Set(state.sessions.map(s => s.date.slice(0, 10)));
-  if (!days.size) return 0;
-  let s = 0, cur = new Date();
-  if (!days.has(toKey(cur))) cur = addDays(cur, -1);
-  while (days.has(toKey(cur))) { s++; cur = addDays(cur, -1); }
+  let s = 0;
+  let cur = new Date();
+  if (!isDayValidForStreak(toKey(cur))) cur = addDays(cur, -1);
+  while (isDayValidForStreak(toKey(cur))) {
+    s++;
+    cur = addDays(cur, -1);
+  }
   return s;
+}
+
+function reconcileStreakShields() {
+  const yesterday = toKey(addDays(new Date(), -1));
+  const dayBefore = toKey(addDays(new Date(), -2));
+  if (
+    isDayValidForStreak(dayBefore) &&
+    !isDayValidForStreak(yesterday) &&
+    state.shields > 0
+  ) {
+    state.shields = Math.max(0, state.shields - 1);
+    state.shieldedDays.push(yesterday);
+    saveState();
+    setTimeout(() => {
+      showToast('🛡️ Escudo de Constância Ativado', `Ontem (${fmtBR(yesterday)}) foi protegido. Restam ${state.shields}/${MAX_SHIELDS} escudos.`);
+    }, 400);
+  }
+}
+
+function checkConsistencyRewards() {
+  const tk = todayKey();
+  const streak = getStreak();
+  let changed = false;
+
+  if (getDayMinutes(tk) >= DAILY_MIN_GOAL && streak > 0 && streak % 7 === 0) {
+    if (!state.shieldRewardDates.includes(tk)) {
+      state.shieldRewardDates.push(tk);
+      if (state.shields < MAX_SHIELDS) {
+        state.shields++;
+        showToast('🛡️ Novo Escudo Ganho!', `${streak} dias seguidos! Escudos: ${state.shields}/${MAX_SHIELDS}.`);
+      }
+      changed = true;
+    }
+  }
+
+  CATALOG.filter(it => it.streakReq && streak >= it.streakReq).forEach(it => {
+    if (!state.owned.includes(it.id)) {
+      state.owned.push(it.id);
+      changed = true;
+      burstParticles('#06b6d4');
+      openCelebrate('🔥', `CONSTÂNCIA ${it.streakReq} DIAS!`, it.name, 'Item exclusivo desbloqueado apenas por tempo de estudo! Equipe em Avatar & Loja.');
+    }
+  });
+
+  if (changed) saveState();
+}
+
+function resumeLastSession() {
+  const last = state.sessions[state.sessions.length - 1];
+  if (last) {
+    studyNow(last.subjId, last.topicId);
+    startTimer();
+  } else {
+    launchRecommended();
+  }
 }
 
 function findTopicGlobal(topicId) {
@@ -588,7 +667,6 @@ function computeQueue() {
       const trailUnlockPart = Math.min(34, trail.weightedGlobalPct * 4.5 + Math.min(4, trail.unlockCount) * 3.5);
       const revPart = dueMap[t.id] ? 46 : 0;
 
-      // Cebraspe C/E risk control (1E anula 1C): negative or <60% net score triggers urgent remediation
       let cebraspeRiskPart = 0;
       if (m.netPct === null) cebraspeRiskPart = t.done ? 4 : 18;
       else if (m.netPct < 0) cebraspeRiskPart = 55;
@@ -675,7 +753,8 @@ function renderAvatarSVG(eq, viewBox = '0 0 440 320', full = true) {
     bg_anprf: `<rect width="440" height="225" fill="#0b1d3a"/><rect x="210" y="95" width="215" height="130" fill="#162544" stroke="#283c63"/><rect x="225" y="112" width="42" height="24" fill="#0c4a6e"/><rect x="280" y="112" width="42" height="24" fill="#0c4a6e"/><rect x="335" y="112" width="42" height="24" fill="#0c4a6e"/><rect x="385" y="34" width="4" height="191" fill="#cbd5e1"/><rect x="323" y="38" width="62" height="38" fill="#15803d" stroke="#166534"/><polygon points="354,43 380,57 354,71 328,57" fill="#facc15"/><circle cx="354" cy="57" r="8" fill="#1d4ed8"/><text x="270" y="76" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900" letter-spacing="1.2">UNIPRF · FLORIANÓPOLIS</text><rect y="225" width="440" height="95" fill="#111827"/>`,
     bg_posto: `<rect width="440" height="215" fill="#171936"/><circle cx="360" cy="138" r="34" fill="#f59e0b" opacity="0.22"/><circle cx="360" cy="138" r="20" fill="#fbbf24" opacity="0.65"/><path d="M225,130 L425,130 L415,146 L235,146 Z" fill="#1e3a8a" stroke="#f59e0b" stroke-width="1.5"/><rect x="255" y="146" width="12" height="69" fill="#334155"/><rect x="385" y="146" width="12" height="69" fill="#334155"/><rect x="285" y="156" width="80" height="59" fill="#0f172a" stroke="#3b82f6"/><text x="325" y="141" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">POLÍCIA RODOVIÁRIA FEDERAL</text><rect y="215" width="440" height="105" fill="#0f172a"/><line x1="0" y1="268" x2="440" y2="268" stroke="#f59e0b" stroke-width="3" stroke-dasharray="22 14"/>`,
     bg_brasilia: `<rect width="440" height="220" fill="#0a1933"/><rect x="285" y="84" width="18" height="136" fill="#cbd5e1"/><rect x="309" y="84" width="18" height="136" fill="#94a3b8"/><path d="M225,220 A40,22 0 0,1 305,220 Z" fill="#e2e8f0"/><path d="M312,196 A40,22 0 0,0 392,196 Z" fill="#cbd5e1"/><rect x="215" y="205" width="190" height="15" fill="#1e293b"/><text x="310" y="64" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="900" letter-spacing="1">SEDE NACIONAL PRF · DF</text><rect y="220" width="440" height="100" fill="#0b1324"/>`,
-    bg_hangar: `<rect width="440" height="320" fill="#060b16"/><path d="M18,220 L18,64 Q220,12 422,64 L422,220 Z" fill="#0e172a" stroke="#334155" stroke-width="2"/><line x1="18" y1="115" x2="422" y2="115" stroke="#1e293b" stroke-width="1.5"/><line x1="18" y1="168" x2="422" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="220" y="54" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="900" letter-spacing="1.4">DIVISÃO DE OPERAÇÕES AÉREAS · DOA</text><rect y="220" width="440" height="100" fill="#091020"/><line x1="0" y1="220" x2="440" y2="220" stroke="#f59e0b" stroke-width="2" stroke-dasharray="14 8"/>`
+    bg_hangar: `<rect width="440" height="320" fill="#060b16"/><path d="M18,220 L18,64 Q220,12 422,64 L422,220 Z" fill="#0e172a" stroke="#334155" stroke-width="2"/><line x1="18" y1="115" x2="422" y2="115" stroke="#1e293b" stroke-width="1.5"/><line x1="18" y1="168" x2="422" y2="168" stroke="#1e293b" stroke-width="1.5"/><text x="220" y="54" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="900" letter-spacing="1.4">DIVISÃO DE OPERAÇÕES AÉREAS · DOA</text><rect y="220" width="440" height="100" fill="#091020"/><line x1="0" y1="220" x2="440" y2="220" stroke="#f59e0b" stroke-width="2" stroke-dasharray="14 8"/>`,
+    bg_streak30: `<rect width="440" height="320" fill="#040b18"/><rect width="440" height="220" fill="#071730"/><circle cx="330" cy="90" r="46" fill="#06b6d4" opacity="0.18"/><circle cx="330" cy="90" r="24" fill="#fbbf24" opacity="0.35"/><polygon points="220,220 270,110 390,110 430,220" fill="#0f2547" stroke="#06b6d4" stroke-width="2"/><text x="330" y="155" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900" letter-spacing="1.5">ELITE 30 DIAS · PRF</text><rect y="220" width="440" height="100" fill="#060d1c"/><line x1="0" y1="220" x2="440" y2="220" stroke="#06b6d4" stroke-width="2"/>`
   }[eq.bg] || `<rect width="440" height="320" fill="#091122"/>`;
 
   const veh = {
@@ -710,7 +789,8 @@ function renderAvatarSVG(eq, viewBox = '0 0 440 320', full = true) {
     bd_const: `<g transform="translate(121,150)"><path d="M9,0 L18,4 L16,17 L9,22 L2,17 L0,4 Z" fill="#1d4ed8" stroke="url(#goldMetal)" stroke-width="1.5"/><polygon points="9,4 11,9 16,9 12,12 13,17 9,14 5,17 6,12 2,9 7,9" fill="#fbbf24"/></g>`,
     bd_14133: `<g transform="translate(121,152)"><rect x="1" y="0" width="16" height="6" fill="#1d4ed8"/><rect x="6" y="0" width="6" height="6" fill="#facc15"/><circle cx="9" cy="13" r="7" fill="url(#goldMetal)" stroke="#78350f"/></g>`,
     bd_ouro: `<g transform="translate(120,149)"><path d="M10,0 L20,5 L18,18 L10,24 L2,18 L0,5 Z" fill="url(#goldMetal)" stroke="#78350f" stroke-width="1.2"/><circle cx="10" cy="11" r="4.5" fill="#1e3a8a" stroke="#fff" stroke-width="0.8"/></g>`,
-    bd_estrela: `<g transform="translate(119,148)"><polygon points="11,0 14,8 22,8 16,13 18,21 11,16 4,21 6,13 0,8 8,8" fill="url(#goldMetal)" stroke="#06b6d4" stroke-width="1.2"/><circle cx="11" cy="11" r="3.5" fill="#1d4ed8"/></g>`
+    bd_estrela: `<g transform="translate(119,148)"><polygon points="11,0 14,8 22,8 16,13 18,21 11,16 4,21 6,13 0,8 8,8" fill="url(#goldMetal)" stroke="#06b6d4" stroke-width="1.2"/><circle cx="11" cy="11" r="3.5" fill="#1d4ed8"/></g>`,
+    bd_streak7: `<g transform="translate(120,150)"><circle cx="10" cy="11" r="9" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/><text x="10" y="14" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="900">7d</text></g>`
   }[eq.badge] || '';
 
   const head = {
@@ -719,7 +799,8 @@ function renderAvatarSVG(eq, viewBox = '0 0 440 320', full = true) {
     hd_oculos: `<g><rect x="90" y="99" width="18" height="10" rx="3" fill="url(#glassVisor)" stroke="#94a3b8" stroke-width="1.5"/><rect x="116" y="99" width="18" height="10" rx="3" fill="url(#glassVisor)" stroke="#94a3b8" stroke-width="1.5"/><line x1="108" y1="103" x2="116" y2="103" stroke="#cbd5e1" stroke-width="2"/><line x1="93" y1="101" x2="101" y2="106" stroke="#fff" stroke-width="1" opacity="0.5"/></g>`,
     hd_boina: `<g><path d="M82,92 C82,66 146,64 142,92 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/><circle cx="126" cy="82" r="4.5" fill="url(#goldMetal)"/><path d="M84,102 L84,114 L92,116" fill="none" stroke="#64748b" stroke-width="2.2"/></g>`,
     hd_nvg: `<g><path d="M80,98 C80,62 144,62 144,98 L140,104 L84,104 Z" fill="url(#tacticalDark)" stroke="#64748b" stroke-width="2"/><rect x="88" y="85" width="11" height="16" rx="3" fill="#050811" stroke="#22c55e" stroke-width="1.3"/><rect x="101" y="85" width="10" height="16" rx="3" fill="#050811" stroke="#22c55e" stroke-width="1.3"/><rect x="113" y="85" width="10" height="16" rx="3" fill="#050811" stroke="#22c55e" stroke-width="1.3"/><rect x="125" y="85" width="11" height="16" rx="3" fill="#050811" stroke="#22c55e" stroke-width="1.3"/><circle cx="93.5" cy="93" r="2.5" fill="#22c55e" opacity="0.7"/><circle cx="130.5" cy="93" r="2.5" fill="#22c55e" opacity="0.7"/></g>`,
-    hd_aura: `<g><path d="M80,88 L144,88 L138,70 L86,70 Z" fill="url(#prfNavy)" stroke="url(#goldMetal)" stroke-width="1.6"/><rect x="82" y="88" width="64" height="6" rx="2" fill="#050811"/><rect x="86" y="84" width="52" height="4" fill="url(#goldMetal)"/><circle cx="112" cy="78" r="5" fill="url(#goldMetal)"/></g>`
+    hd_aura: `<g><path d="M80,88 L144,88 L138,70 L86,70 Z" fill="url(#prfNavy)" stroke="url(#goldMetal)" stroke-width="1.6"/><rect x="82" y="88" width="64" height="6" rx="2" fill="#050811"/><rect x="86" y="84" width="52" height="4" fill="url(#goldMetal)"/><circle cx="112" cy="78" r="5" fill="url(#goldMetal)"/></g>`,
+    hd_streak14: `<g><path d="M84,95 L140,95 L138,108 L86,108 Z" fill="url(#glassVisor)" stroke="#06b6d4" stroke-width="1.8"/><line x1="90" y1="101" x2="134" y2="101" stroke="#22d3ee" stroke-width="1.5" opacity="0.8"/></g>`
   }[eq.head] || '';
 
   const weapon = {
@@ -773,10 +854,13 @@ function calcRewards(subj, topic, min, type, r, w, done, essayScore) {
   const incMult = prof.incMult;
   const boost = state.xpBoosterLeft > 0 ? 2.0 : 1.0;
   const net = r - w;
-  const baseXp = (min * 2.5) + ((r + w) * 4) + (Math.max(0, net) * 3) + (type === 'Redação' ? 150 : 0) + (done ? 100 : 0) + (essayScore ? essayScore * 4 : 0);
+  const tot = r + w;
+  const netPct = tot > 0 ? Math.round((net / tot) * 100) : 0;
+  const cleanHit = tot >= 10 && netPct >= 60;
+  const baseXp = (min * 2.5) + (tot * 4) + (Math.max(0, net) * 3) + (type === 'Redação' ? 150 : 0) + (done ? 100 : 0) + (essayScore ? essayScore * 4 : 0);
   const xp = Math.round(baseXp * tMult * incMult * boost);
-  const cr = Math.max(15, Math.round(((min * 0.7) + Math.max(0, net) * 1.5 + (type === 'Redação' ? 70 : 0) + (done ? 40 : 0)) * tMult * incMult));
-  return { xp, cr, tMult, incMult, boost, net, tot: r + w, prof };
+  const cr = Math.max(15, Math.round(((min * 0.7) + Math.max(0, net) * 1.5 + (type === 'Redação' ? 70 : 0) + (done ? 40 : 0)) * tMult * incMult)) + (cleanHit ? 30 : 0);
+  return { xp, cr, tMult, incMult, boost, net, tot, netPct, cleanHit, prof };
 }
 
 function awardXP(xpGain, crGain, toastTitle) {
@@ -846,6 +930,7 @@ function submitSession(e) {
 
   awardXP(rew.xp, rew.cr, `✅ Sessão Registrada (${subj.short})`);
   checkNewTitles();
+  checkConsistencyRewards();
 
   document.getElementById('log-right').value = 0;
   document.getElementById('log-wrong').value = 0;
@@ -901,6 +986,10 @@ function buyOrEquip(itemId) {
     saveState();
     showToast('🪖 Equipado!', it.name);
     renderAll();
+    return;
+  }
+  if (it.streakReq) {
+    showToast('🔒 Item de Constância', `Desbloqueado apenas ao atingir ${it.streakReq} dias seguidos de estudo (30m+/dia).`);
     return;
   }
   if (state.credits < it.price) {
@@ -1013,6 +1102,7 @@ function simulateDemo() {
   state.equippedTitle = { subjId: 'dadm', rankIdx: state.unlockedTitleRanks.dadm || 2 };
 
   awardXP(totXp, totCr, '⚡ Progresso Demo Injetado!');
+  checkConsistencyRewards();
   renderAll();
 }
 
@@ -1047,6 +1137,9 @@ function renderHUD() {
   document.getElementById('hud-credits').textContent = state.credits.toLocaleString('pt-BR');
   document.getElementById('hud-streak').textContent = `${getStreak()}d`;
 
+  const shEl = document.getElementById('hud-shields');
+  if (shEl) shEl.textContent = `${state.shields}/${MAX_SHIELDS}`;
+
   const bst = document.getElementById('hud-booster');
   bst.style.display = state.xpBoosterLeft > 0 ? 'inline-flex' : 'none';
   bst.textContent = `⚡ XP 2x (${state.xpBoosterLeft})`;
@@ -1061,6 +1154,45 @@ function renderHUD() {
 }
 
 function renderToday() {
+  const todayMin = getDayMinutes(todayKey());
+  const goalPct = Math.min(100, Math.round((todayMin / DAILY_MIN_GOAL) * 100));
+  const goalHit = todayMin >= DAILY_MIN_GOAL;
+  const dueRevs = state.revisions.filter(r => !r.done && r.due <= todayKey()).length;
+  const lastS = state.sessions[state.sessions.length - 1];
+  const lastSubj = lastS ? state.subjects.find(s => s.id === lastS.subjId) : null;
+
+  const resEl = document.getElementById('resume-card');
+  if (resEl) {
+    resEl.innerHTML = `
+      <div class="row-between">
+        <div>
+          <span class="badge ${goalHit ? 'prereq-unlocked' : 'badge-accent'}">${goalHit ? '✅ Piso Diário Batido' : '⚡ Retomada em 10s'}</span>
+          <h3 class="card-title" style="margin-top:6px">Mínimo Inegociável: ${todayMin} / ${DAILY_MIN_GOAL} min líquidos hoje</h3>
+        </div>
+        <div class="actions-row">
+          <button onclick="resumeLastSession()" class="btn btn-green btn-sm">▶ ${lastS ? 'Retomar Último' : 'Iniciar Agora'}</button>
+          ${dueRevs > 0 ? `<button onclick="switchTab('revisions')" class="btn btn-danger btn-sm">🧠 ${dueRevs} Revisão(ões)</button>` : ''}
+        </div>
+      </div>
+      <div class="pbar" style="margin-top:10px;height:9px">
+        <div class="pbar-fill" style="width:${goalPct}%;background:${goalHit ? 'var(--green)' : 'var(--gold)'}"></div>
+      </div>
+      <div class="resume-grid">
+        <div class="sub-box">
+          <div class="mini-label">Último Estudo</div>
+          <div style="font-size:0.84rem;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${lastS ? `${lastSubj?.short || ''}: ${lastS.topicName}` : 'Nenhuma sessão ainda'}</div>
+        </div>
+        <div class="sub-box">
+          <div class="mini-label">Revisões Hoje</div>
+          <div style="font-size:0.84rem;font-weight:800;margin-top:3px;color:${dueRevs > 0 ? 'var(--red)' : 'var(--green)'}">${dueRevs > 0 ? `${dueRevs} pendente(s) vencendo` : 'Tudo em dia ✔'}</div>
+        </div>
+        <div class="sub-box">
+          <div class="mini-label">Escudos de Constância</div>
+          <div style="font-size:0.84rem;font-weight:800;margin-top:3px">🛡️ ${state.shields}/${MAX_SHIELDS} <span class="card-sub">(+1 a cada 7d)</span></div>
+        </div>
+      </div>`;
+  }
+
   const q = computeQueue();
   currentRec = q[0];
   if (currentRec) {
@@ -1154,10 +1286,25 @@ function updateSessionPreview() {
   }
 
   const rew = calcRewards(subj, topic, min, type, r, w, done, es);
-  const netPct = rew.tot > 0 ? Math.round((rew.net / rew.tot) * 100) : 0;
+  const netPct = rew.netPct;
   const nb = document.getElementById('log-net-badge');
   nb.textContent = `Líq: ${rew.net} (${netPct}%)`;
   nb.style.color = rew.tot === 0 ? 'var(--text-muted)' : netPct >= 70 ? 'var(--green)' : netPct >= 40 ? 'var(--gold-bright)' : 'var(--red)';
+
+  const qBar = document.getElementById('log-quality-bar');
+  const qLbl = document.getElementById('log-quality-label');
+  const cBadge = document.getElementById('log-clean-badge');
+  if (qBar && qLbl && cBadge) {
+    const pctClamped = Math.max(0, Math.min(100, rew.netPct));
+    qBar.style.width = rew.tot > 0 ? `${pctClamped}%` : '0%';
+    qBar.style.background = rew.cleanHit ? 'var(--green)' : rew.netPct >= 40 ? 'var(--gold)' : 'var(--red)';
+    qLbl.textContent = rew.tot === 0
+      ? 'Qualidade Líquida (meta ≥ 60% em 10+ questões)'
+      : rew.tot < 10
+        ? `Qualidade: ${rew.netPct}% (faça ${10 - rew.tot}+ questões para Acerto Limpo)`
+        : `Qualidade: ${rew.netPct}% (${rew.cleanHit ? 'Critério Cebraspe excelente!' : 'Reduza chutes para bater 60%'})`;
+    cBadge.style.display = rew.cleanHit ? 'inline-flex' : 'none';
+  }
 
   document.getElementById('log-xp-prev').textContent = `+${rew.xp} XP`;
   document.getElementById('log-cr-prev').textContent = `+${rew.cr} C`;
@@ -1388,14 +1535,16 @@ function renderWardrobe() {
         <div>
           <div class="row-between" style="font-size:0.68rem;font-weight:800;text-transform:uppercase">
             <span class="txt-${it.rarity}">${it.rarity}</span>
-            <span class="card-sub">${it.bp ? `Passe Tier ${it.bp}` : 'Inicial'}</span>
+            <span class="card-sub">${it.streakReq ? `🔥 ${it.streakReq}d seguidos` : it.bp ? `Passe Tier ${it.bp}` : 'Inicial'}</span>
           </div>
           <div style="font-size:0.88rem;font-weight:800;margin-top:4px">${it.name}</div>
         </div>
         ${owned
           ? (eq ? `<span class="badge prereq-unlocked" style="justify-content:center;padding:6px">✔ Equipado</span>`
                 : `<button onclick="buyOrEquip('${it.id}')" class="btn btn-blue btn-sm" style="width:100%">Equipar</button>`)
-          : `<button onclick="buyOrEquip('${it.id}')" class="btn ${state.credits >= it.price ? 'btn-primary' : 'btn-ghost'} btn-sm" style="width:100%">🪙 Comprar (${it.price} C)</button>`}
+          : it.streakReq
+            ? `<span class="badge prereq-locked" style="justify-content:center;padding:6px">🔒 Requer ${it.streakReq}d seguidos</span>`
+            : `<button onclick="buyOrEquip('${it.id}')" class="btn ${state.credits >= it.price ? 'btn-primary' : 'btn-ghost'} btn-sm" style="width:100%">🪙 Comprar (${it.price} C)</button>`}
       </div>`;
   }).join('');
 }
@@ -1448,6 +1597,39 @@ function renderProgress() {
     hm += `<div class="hm-cell" style="background:${col}" onmouseenter="document.getElementById('hm-info').textContent='${fmtBR(k)} — ${m} min líquidos'" onclick="document.getElementById('hm-info').textContent='${fmtBR(k)} — ${m} min líquidos'"></div>`;
   }
   document.getElementById('heatmap-grid').innerHTML = hm;
+
+  const netTotal = r - w;
+  const essaysCount = state.sessions.filter(s => s.subjId === 'red' || s.type === 'Redação').length;
+  const dconSubj = state.subjects.find(s => s.id === 'dcon');
+  const dconBaseDone = dconSubj ? dconSubj.topics.filter(t => ['dcon_1', 'dcon_3', 'dcon_4'].includes(t.id) && t.done).length : 0;
+  const curStreak = getStreak();
+
+  const milestones = [
+    { icon: '⚖️', title: 'Base de Constitucional', cur: dconBaseDone, target: 3, unit: 'tópicos' },
+    { icon: '✍️', title: '10 Redações Entregues', cur: essaysCount, target: 10, unit: 'redações' },
+    { icon: '🎯', title: '500 Questões Líquidas', cur: Math.max(0, netTotal), target: 500, unit: 'líq.' },
+    { icon: '🔥', title: 'Constância de 14 Dias', cur: curStreak, target: 14, unit: 'dias' }
+  ];
+
+  const mGrid = document.getElementById('milestones-grid');
+  if (mGrid) {
+    mGrid.innerHTML = milestones.map(ms => {
+      const done = ms.cur >= ms.target;
+      const pct = Math.min(100, Math.round((ms.cur / ms.target) * 100));
+      return `
+        <div class="milestone-card ${done ? 'done' : ''}">
+          <div class="row-between">
+            <span style="font-size:1.3rem">${ms.icon}</span>
+            <span class="badge ${done ? 'prereq-unlocked' : 'badge-accent'}">${done ? '✔ Concluído' : `${pct}%`}</span>
+          </div>
+          <div style="font-size:0.86rem;font-weight:800">${ms.title}</div>
+          <div>
+            <div class="card-sub" style="margin-bottom:5px">${Math.min(ms.cur, ms.target)} / ${ms.target} ${ms.unit}</div>
+            <div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:${done ? 'var(--green)' : 'var(--gold)'}"></div></div>
+          </div>
+        </div>`;
+    }).join('');
+  }
 }
 
 // =========================================================================
@@ -1573,6 +1755,7 @@ function burstParticles(color) {
 
 window.addEventListener('DOMContentLoaded', () => {
   applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  reconcileStreakShields();
   setTimerMode('50');
   renderAll();
 });

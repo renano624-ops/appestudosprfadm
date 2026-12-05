@@ -453,3 +453,32 @@ input:focus, select:focus {
   position: fixed; width: 9px; height: 9px; border-radius: 99px;
   pointer-events: none; z-index: 200; animation: sparkFly 0.9s ease-out forwards;
 }
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 780px) {
+  .resume-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.quality-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.milestone-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.milestone-card.done {
+  border-color: var(--green);
+  background: rgba(16, 185, 129, 0.08);
+}

@@ -18,7 +18,7 @@
         <div class="hud-identity">
           <div class="hud-name-row">
             <span id="hud-op-label" class="op-name">Operador</span>
-            <button onclick="openNameEditor()" class="btn-edit-inline" title="Editar nome do operador">✏️ Editar</button>
+            <button onclick="openNameEditor()" class="btn-edit-inline" title="Editar nome do operador">✏️</button>
             <span id="hud-rank" class="chip-soft">Candidato Civil</span>
             <button onclick="switchTab('titles')" id="hud-title" class="chip-title" title="Trocar Título de Maestria">🏅 Amador</button>
           </div>
@@ -30,17 +30,17 @@
       </div>
 
       <div class="hud-right">
-        <span id="hud-booster" class="hud-chip chip-boost" style="display:none">⚡ XP 2x</span>
-        <button onclick="switchTab('wardrobe')" class="hud-chip chip-gold" title="Créditos PRF">
+        <span id="hud-booster" class="hud-chip chip-boost" style="display:none" title="Sessões restantes com XP 2x">⚡ 2x</span>
+        <button onclick="switchTab('wardrobe')" class="hud-chip chip-gold" title="Créditos PRF disponíveis">
           🪙 <span id="hud-credits">100</span>
         </button>
-        <div class="hud-chip" title="Dias seguidos de estudo (30m+/dia)">
+        <div class="hud-chip" title="Constância: dias seguidos com 30+ min líquidos">
           🔥 <span id="hud-streak">0d</span>
         </div>
-        <div class="hud-chip" title="Escudos de Constância (máx. 3 — ganhe +1 a cada 7 dias seguidos)">
+        <div class="hud-chip" title="Escudos de Constância (máx. 3 · ganha +1 a cada 7 dias seguidos)">
           🛡️ <span id="hud-shields">1/3</span>
         </div>
-        <button id="btn-theme" onclick="toggleTheme()" class="btn-icon" title="Alternar Modo Claro / Escuro">☀️ Claro</button>
+        <button id="btn-theme" onclick="toggleTheme()" class="btn-icon" title="Alternar Tema Claro / Escuro">☀️ Claro</button>
       </div>
     </div>
 
@@ -48,7 +48,7 @@
       <div class="nav-inner">
         <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">🎯 Hoje</button>
         <button class="nav-btn" data-tab="study" onclick="switchTab('study')">⏱️ Estudar</button>
-        <button class="nav-btn" data-tab="raiox" onclick="switchTab('raiox')">📊 Edital & Raio-X</button>
+        <button class="nav-btn" data-tab="raiox" onclick="switchTab('raiox')">📊 Edital & Trilha</button>
         <button class="nav-btn" data-tab="revisions" onclick="switchTab('revisions')">
           🧠 Revisões <span id="nav-rev-pill" class="nav-pill" style="display:none">0</span>
         </button>
@@ -57,7 +57,7 @@
         </button>
         <button class="nav-btn" data-tab="titles" onclick="switchTab('titles')">🏅 Títulos</button>
         <button class="nav-btn" data-tab="wardrobe" onclick="switchTab('wardrobe')">🪖 Avatar & Loja</button>
-        <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">📈 Progresso & Dados</button>
+        <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">📈 Estatísticas</button>
       </div>
     </nav>
   </header>
@@ -67,44 +67,53 @@
     <section id="tab-today" class="tab-panel active">
       <div class="page-head">
         <div>
-          <h1 class="page-title">O que estudar agora</h1>
-          <p class="page-sub">Trilha inteligente: respeita pré-requisitos da base e prioriza maior incidência estatística.</p>
+          <h1 class="page-title">Plano de Hoje</h1>
+          <p class="page-sub">Retomada rápida, piso diário de constância e fila priorizada por incidência e pré-requisitos.</p>
         </div>
-        <button onclick="simulateDemo()" class="btn btn-ghost btn-sm">⚡ Simular Demo</button>
+        <div class="actions-row">
+          <button onclick="openUnlockablesView()" class="btn btn-ghost btn-sm" title="Ver tópicos-base que destravam mais assuntos">🔓 O que destrava mais coisa</button>
+          <button onclick="simulateDemo()" class="btn btn-ghost btn-sm" title="Injetar dados de demonstração">⚡ Demo</button>
+        </div>
       </div>
 
       <div id="resume-card" class="card" style="margin-bottom:20px"></div>
 
-      <div class="card card-accent" style="margin-bottom:24px">
-        <div class="row-between" style="margin-bottom:12px">
+      <div class="card card-accent" style="margin-bottom:20px">
+        <div class="row-between" style="margin-bottom:10px">
           <div class="tags-row">
             <span class="badge badge-accent">🎯 Próximo Passo Ótimo</span>
-            <span id="rec-prereq-badge" class="badge prereq-unlocked">🔓 Base Liberada</span>
+            <span id="rec-prereq-badge" class="badge prereq-unlocked">🔓 Liberado</span>
             <span id="rec-tier" class="badge tier-S">Tier S</span>
           </div>
-          <span id="rec-score" class="meta-strong">Score: --</span>
+          <span id="rec-score" class="meta-strong" title="Pontuação estratégica combinada">Score: --</span>
         </div>
 
-        <div class="tags-row" style="margin-bottom:6px">
+        <div class="tags-row" style="margin-bottom:4px">
           <span id="rec-subj" class="subj-label">--</span>
           <span id="rec-sample" class="meta-muted"></span>
         </div>
 
         <h2 id="rec-topic" class="hero-topic">Carregando...</h2>
-        <p id="rec-reason" class="body-muted" style="margin-bottom:14px"></p>
+        <p id="rec-reason" class="body-muted" style="margin-bottom:12px"></p>
 
-        <div id="rec-subtopics-box" class="callout" style="margin-bottom:18px"></div>
+        <div id="rec-subtopics-box" class="callout" style="margin-bottom:16px"></div>
 
         <div class="actions-row">
-          <button onclick="launchRecommended()" class="btn btn-primary">▶ Iniciar Sessão Agora</button>
-          <button onclick="switchTab('raiox')" class="btn btn-ghost">Ver Árvore de Pré-Requisitos</button>
+          <button onclick="launchRecommended()" class="btn btn-primary">▶ Iniciar Sessão</button>
+          <button onclick="openUnlockablesView()" class="btn btn-ghost">🔓 Ver Bases que Destravam</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="section-head">
-          <h3 class="card-title">Próximos 5 passos liberados</h3>
-          <p class="card-sub">Apenas tópicos com a base desbloqueada competem nesta fila.</p>
+        <div class="row-between" style="margin-bottom:14px">
+          <div>
+            <h3 class="card-title">Fila Tática Prioritária</h3>
+            <p class="card-sub">Alterna entre os próximos 5 passos gerais e os tópicos-base que mais destravam o edital.</p>
+          </div>
+          <div class="seg-group">
+            <button class="seg-btn active" data-qmode="optimal" onclick="setTodayQueueMode('optimal')">🎯 Top 5 Ótimos</button>
+            <button class="seg-btn" data-qmode="unlockers" onclick="setTodayQueueMode('unlockers')">🔓 Destrava Mais</button>
+          </div>
         </div>
         <div id="attack-queue" class="stack"></div>
       </div>
@@ -114,7 +123,7 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Sessão de Foco</h1>
-          <p class="page-sub">Cronometre seu tempo líquido e registre questões no padrão Cebraspe (1 errada anula 1 certa).</p>
+          <p class="page-sub">Tempo líquido e pontuação Cebraspe (1 errada anula 1 certa).</p>
         </div>
       </div>
 
@@ -142,15 +151,33 @@
         </div>
 
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:14px">Registrar Estudo</h3>
+          <div class="row-between" style="margin-bottom:14px">
+            <h3 class="card-title">Registrar Estudo</h3>
+            <button type="button" onclick="togglePostSessionConfig()" class="btn-edit-inline" title="Configurar alerta pós-sessão">⚙️ Alerta Pós-Sessão</button>
+          </div>
+
+          <div id="post-session-settings" class="sub-box" style="display:none;margin-bottom:14px">
+            <div class="mini-label" style="margin-bottom:8px">Gatilho do Modo Pós-Sessão Imediato</div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Nota Líquida Mínima (%)</label>
+                <input type="number" id="cfg-min-net" min="-100" max="100" value="60" onchange="savePostSessionConfig()" />
+              </div>
+              <div class="field">
+                <label>Máx. Erradas Toleradas</label>
+                <input type="number" id="cfg-max-wrong" min="1" max="100" value="4" onchange="savePostSessionConfig()" />
+              </div>
+            </div>
+          </div>
+
           <form onsubmit="submitSession(event)" class="stack">
             <div class="field">
-              <label>Disciplina (11 Frentes)</label>
+              <label>Disciplina</label>
               <select id="log-subject" onchange="onLogSubjectChange()"></select>
             </div>
 
             <div class="field">
-              <label>Tópico Sequencial</label>
+              <label>Tópico Principal</label>
               <select id="log-topic" onchange="updateSessionPreview()"></select>
               <div id="log-prereq-hint" class="prereq-hint"></div>
             </div>
@@ -204,7 +231,7 @@
 
             <label class="check-row">
               <input type="checkbox" id="log-done" onchange="updateSessionPreview()" />
-              <span>Concluir base deste tópico (desbloqueia próximo tópico +100 XP)</span>
+              <span>Concluir base deste tópico (desbloqueia dependentes +100 XP)</span>
             </label>
 
             <div class="reward-preview row-between">
@@ -227,17 +254,17 @@
     <section id="tab-raiox" class="tab-panel">
       <div class="page-head">
         <div>
-          <h1 class="page-title">Edital & Raio-X Estratégico</h1>
-          <p class="page-sub">Lista limpa apenas com os tópicos principais, ordem de pré-requisitos e incidência estatística.</p>
+          <h1 class="page-title">Edital & Trilha</h1>
+          <p class="page-sub">Filtre rapidamente o que destrava mais tópicos na disciplina ou navegue por Tier.</p>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:18px">
+      <div class="card" style="margin-bottom:16px">
         <div id="raiox-subj-pills" class="pill-tabs"></div>
         <div id="raiox-tier-pills" class="pill-tabs" style="margin-bottom:0"></div>
       </div>
 
-      <div id="raiox-subject-header" class="card" style="margin-bottom:16px"></div>
+      <div id="raiox-subject-header" class="card" style="margin-bottom:14px"></div>
       <div id="raiox-topics-list" class="stack"></div>
     </section>
 
@@ -245,7 +272,7 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Revisões Espaçadas</h1>
-          <p class="page-sub">Ciclos automáticos de 24h, 7d, 15d e 30d conforme o Tier do tópico (+50 XP e +25 C por revisão).</p>
+          <p class="page-sub">Ciclos de 24h, 3d, 7d, 15d e 30d (+50 XP e +25 C por revisão concluída).</p>
         </div>
         <select id="rev-filter" onchange="renderRevisions()" class="select-compact">
           <option value="due">Vencidas / Hoje</option>
@@ -263,15 +290,14 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Missões & Passe de Batalha</h1>
-          <p class="page-sub">Complete metas diárias e suba pelos 30 níveis da Temporada Pré-Edital PRF.</p>
+          <p class="page-sub">Metas diárias e 30 níveis da Temporada Pré-Edital PRF.</p>
         </div>
-        <button onclick="claimAllBP()" class="btn btn-primary">🎁 Resgatar Tudo do Passe</button>
+        <button onclick="claimAllBP()" class="btn btn-primary">🎁 Resgatar Tudo</button>
       </div>
 
-      <div class="card" style="margin-bottom:24px">
+      <div class="card" style="margin-bottom:20px">
         <div class="section-head">
           <h3 class="card-title">Missões Ativas</h3>
-          <p class="card-sub">Bônus extras de XP e Créditos PRF.</p>
         </div>
         <div id="missions-grid" class="grid-2"></div>
       </div>
@@ -295,7 +321,7 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Títulos & Maestria</h1>
-          <p class="page-sub">11 trilhas com 6 níveis cada, evoluindo por entregas, questões, nota líquida e constância.</p>
+          <p class="page-sub">11 trilhas de especialização por disciplina.</p>
         </div>
         <div id="titles-equipped-banner" class="chip-title" style="padding:7px 14px;font-size:0.84rem">Equipado: --</div>
       </div>
@@ -305,8 +331,8 @@
     <section id="tab-wardrobe" class="tab-panel">
       <div class="page-head">
         <div>
-          <h1 class="page-title">Avatar 2D & Intendência PRF</h1>
-          <p class="page-sub">Personalize fardamento, equipamentos, distintivos, viaturas e cenários em 2D.</p>
+          <h1 class="page-title">Avatar 2D & Intendência</h1>
+          <p class="page-sub">Equipamentos comprados com créditos ou desbloqueados por constância (7d, 14d, 30d).</p>
         </div>
         <span class="hud-chip chip-gold">🪙 <span id="wardrobe-credits">0</span> Créditos</span>
       </div>
@@ -314,7 +340,7 @@
       <div class="grid-wardrobe">
         <div class="card sticky-panel">
           <div class="row-between" style="margin-bottom:12px">
-            <span class="card-title">Palco do Operador</span>
+            <span class="card-title">Operador</span>
             <span id="wardrobe-title-tag" class="card-sub">🏅 Amador</span>
           </div>
           <div id="wardrobe-stage" class="avatar-stage"></div>
@@ -331,8 +357,8 @@
     <section id="tab-progress" class="tab-panel">
       <div class="page-head">
         <div>
-          <h1 class="page-title">Progresso & Dados</h1>
-          <p class="page-sub">Métricas consolidadas, constância de estudos e gerenciamento de backup.</p>
+          <h1 class="page-title">Estatísticas & Diagnóstico</h1>
+          <p class="page-sub">Radar de atributos, gargalos reais, diagnóstico de base vs. ruído e consistência.</p>
         </div>
       </div>
 
@@ -355,15 +381,9 @@
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:20px">
-        <div class="card">
-          <div class="section-head">
-            <h3 class="card-title">Nota Líquida Cebraspe por Disciplina</h3>
-            <p class="card-sub">(Certas − Erradas) / Total de questões</p>
-          </div>
-          <div id="svg-net-chart" style="overflow-x:auto"></div>
-        </div>
+      <div id="analytics-suite-host"></div>
 
+      <div class="grid-2" style="margin-bottom:20px">
         <div class="card">
           <div class="section-head">
             <h3 class="card-title">Heatmap de Consistência (12 Semanas)</h3>
@@ -373,20 +393,20 @@
             <div id="heatmap-grid" class="heatmap-grid"></div>
           </div>
         </div>
-      </div>
 
-      <div class="card" style="margin-bottom:20px">
-        <div class="section-head">
-          <h3 class="card-title">🏆 Marcos do Ciclo & Edital</h3>
-          <p class="card-sub">Conquistas concretas de base, redação, questões líquidas e constância.</p>
+        <div class="card">
+          <div class="section-head">
+            <h3 class="card-title">🏆 Marcos do Ciclo</h3>
+            <p class="card-sub">Metas estruturais de edital, redação e constância.</p>
+          </div>
+          <div id="milestones-grid" class="form-grid-2"></div>
         </div>
-        <div id="milestones-grid" class="grid-4"></div>
       </div>
 
       <div class="card">
         <div class="section-head">
-          <h3 class="card-title">Backup & Controle de Dados</h3>
-          <p class="card-sub">Seus dados ficam salvos automaticamente neste navegador.</p>
+          <h3 class="card-title">Backup & Dados</h3>
+          <p class="card-sub">Armazenamento local automático no navegador.</p>
         </div>
         <div class="grid-4">
           <button onclick="exportJSON()" class="btn btn-ghost">⬇️ Exportar JSON</button>
@@ -401,6 +421,31 @@
     </section>
 
   </main>
+
+  <div id="modal-post-session" class="modal-backdrop">
+    <div class="modal-box" style="max-width:440px;text-align:left">
+      <div class="row-between" style="margin-bottom:8px">
+        <span class="badge prereq-locked">⚠️ Ponto de Atenção Detectado</span>
+        <span id="ps-stat-pill" class="meta-strong">--</span>
+      </div>
+      <h3 id="ps-topic-title" style="font-size:1.05rem;font-weight:900;margin-bottom:6px">--</h3>
+      <p id="ps-summary" class="body-muted" style="margin-bottom:14px">--</p>
+
+      <div class="sub-box" style="margin-bottom:14px">
+        <div class="mini-label" style="margin-bottom:8px">1. Agendar Revisão Curta</div>
+        <div class="actions-row">
+          <button type="button" onclick="postSessionScheduleRev(1)" class="btn btn-blue btn-sm">24h</button>
+          <button type="button" onclick="postSessionScheduleRev(3)" class="btn btn-blue btn-sm">3 dias</button>
+          <button type="button" onclick="postSessionScheduleRev(7)" class="btn btn-blue btn-sm">7 dias</button>
+        </div>
+      </div>
+
+      <div class="actions-row" style="justify-content:space-between">
+        <button type="button" onclick="postSessionBoostTopic()" class="btn btn-primary btn-sm">📌 Topo da Fila de Atenção</button>
+        <button type="button" onclick="closeModal('modal-post-session')" class="btn btn-ghost btn-sm">Dispensar</button>
+      </div>
+    </div>
+  </div>
 
   <div id="modal-name" class="modal-backdrop">
     <div class="modal-box">

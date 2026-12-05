@@ -68,7 +68,7 @@ function buildSubjects() {
   return [
     {
       id: 'port', name: 'Língua Portuguesa', short: 'Português', block: 'Gerais', simTotalQ: 12, weight: 17, color: '#10b981',
-      note: '12/60q (20% obj · 17% prova) · 16 tópicos sequenciais · 55% em Interpretação/Coesão/Reescrita',
+      note: '12/60q (20% obj · 17% prova) · 16 tópicos · 55% em Interpretação, Coesão e Reescrita',
       topics: [
         mk('port_1', '1. Domínio da ortografia oficial', 'C', 1.9, 0, [], [], 0),
         mk('port_2', '2. Emprego das classes de palavras I: substantivo, adjetivo, advérbios, artigo, numeral, interjeição', 'B', 3.1, 0, [], [], 1),
@@ -90,7 +90,7 @@ function buildSubjects() {
     },
     {
       id: 'red', name: 'Redação Discursiva', short: 'Redação', block: 'Discursiva', simTotalQ: 1, weight: 14, color: '#f97316',
-      note: 'Discursiva 30 linhas (3 aspectos Cebraspe · 14% peso global) · entregas e notas alimentam a Maestria',
+      note: 'Discursiva 30 linhas (3 aspectos Cebraspe · 14% peso global)',
       topics: [
         mk('red_0', '0. Apresentação do Curso', 'C', 5.0, 0, [], [], 0),
         mk('red_1', '1. Teoria Geral da Produção Textual - Aspectos Estruturais', 'S', 25.0, 0, ['red_0'], [], 1),
@@ -102,7 +102,7 @@ function buildSubjects() {
     },
     {
       id: 'dadm', name: 'Direito Administrativo', short: 'Dir. Adm.', block: 'Específicos', simTotalQ: 6, weight: 9, color: '#ef4444',
-      note: '6/60q (10% obj · Específicos) · 17 tópicos · calibrado com 1.505 questões Cebraspe (2024–2026)',
+      note: '6/60q (10% obj · Específicos) · 17 tópicos · 1.505 questões Cebraspe (2024–2026)',
       topics: [
         mk('dadm_1', '1. Princípios básicos da administração', 'A', 6.4, 96, [], [], 1),
         mk('dadm_2', '2. Administração direta e indireta, centralizada e descentralizada (parte 1)', 'S', 7.9, 149, ['dadm_1'], [], 0),
@@ -125,7 +125,7 @@ function buildSubjects() {
     },
     {
       id: 'dcon', name: 'Direito Constitucional', short: 'Dir. Const.', block: 'Específicos', simTotalQ: 6, weight: 9, color: '#3b82f6',
-      note: '6/60q (10% obj · Específicos) · 14 tópicos · calibrado com 858 questões Cebraspe (2024–2026)',
+      note: '6/60q (10% obj · Específicos) · 14 tópicos · 858 questões Cebraspe (2024–2026)',
       topics: [
         mk('dcon_1', '1. Conceito, classificações, princípios fundamentais', 'B', 3.7, 32, [], [], 0),
         mk('dcon_2', '2. Conceito, classificações, princípios fundamentais (Parte 2)', 'C', 1.8, 32, ['dcon_1'], [], 0),
@@ -145,7 +145,7 @@ function buildSubjects() {
     },
     {
       id: 'adm', name: 'Administração', short: 'Administração', block: 'Específicos', simTotalQ: 6, weight: 9, color: '#a855f7',
-      note: '6/60q (10% obj · Específicos) · 16 tópicos · foco em Estruturas, Processo Organizacional e RH',
+      note: '6/60q (10% obj · Específicos) · 16 tópicos · Estruturas, Processo Organizacional e RH',
       topics: [
         mk('adm_1', '1. Conceitos introdutórios de Administração', 'A', 6.0, 45, [], [], 3),
         mk('adm_2', '2. Características das organizações formais modernas: estrutura organizacional e departamentalização', 'S', 9.5, 75, ['adm_1'], [], 2),
@@ -167,7 +167,7 @@ function buildSubjects() {
     },
     {
       id: 'arq', name: 'Arquivologia', short: 'Arquivologia', block: 'Específicos', simTotalQ: 6, weight: 9, color: '#f59e0b',
-      note: '6/60q (10% obj · Específicos) · 10 tópicos · altíssimo custo-benefício em Princípios, Três Idades e Protocolo',
+      note: '6/60q (10% obj · Específicos) · 10 tópicos · Princípios, Três Idades e Protocolo',
       topics: [
         mk('arq_1', '1. Introdução à Arquivologia e Fundamentos Arquivísticos', 'S', 12.6, 80, [], [], 5),
         mk('arq_2', '2. Documento arquivístico: conceitos, tipologia, suportes físicos e Diplomática', 'A', 7.9, 50, ['arq_1'], [], 1),
@@ -183,7 +183,7 @@ function buildSubjects() {
     },
     {
       id: 'info', name: 'Informática', short: 'Informática', block: 'Específicos', simTotalQ: 6, weight: 9, color: '#06b6d4',
-      note: '6/60q (10% obj · Específicos) · 8 tópicos · Segurança, Nuvem/Sistemas e Planilhas/Excel',
+      note: '6/60q (10% obj · Específicos) · 8 tópicos · Segurança, Sistemas e Planilhas',
       topics: [
         mk('info_1', '1. Intranet', 'B', 6.3, 0, [], [], 0),
         mk('info_2', '2. Conceitos de tecnologia de informação: Segurança da Informação (Parte I)', 'S', 14.5, 0, ['info_1'], [], 1),
@@ -197,7 +197,7 @@ function buildSubjects() {
     },
     {
       id: 'etica', name: 'Ética e Conduta Pública', short: 'Ética', block: 'Gerais', simTotalQ: 6, weight: 8, color: '#ec4899',
-      note: '6/60q (10% obj · Gerais) · 2 tópicos de altíssimo retorno (268 questões Cebraspe 2021–2026)',
+      note: '6/60q (10% obj · Gerais) · 2 tópicos principais (268 questões Cebraspe)',
       topics: [
         mk('etica_1', '1. Ética e moral. Ética e função pública', 'S', 52.6, 141, [], [
           ['1.1 Ética, Moral, Princípios, Valores e Doutrinas Éticas', 45.39],
@@ -213,7 +213,7 @@ function buildSubjects() {
     {
       id: 'rlm', name: 'Raciocínio Lógico-Matemático', short: 'RLM', block: 'Gerais', simTotalQ: 6, weight: 7, color: '#14b8a6',
       maintenanceMode: true,
-      note: '6/60q (10% obj · Gerais) · ⚡ Modo Manutenção por Questões (Estruturas Lógicas, Equivalências, Conjuntos e Probabilidade)',
+      note: '6/60q (10% obj · Gerais) · Manutenção por questões (Lógica e Probabilidade)',
       topics: [
         mk('rlm_1', '1. Estruturas Lógicas - Cebraspe', 'S', 10.7, 0, [], [], 3),
         mk('rlm_2', '2. Equivalências Lógicas', 'S', 10.7, 0, ['rlm_1'], [], 1),
@@ -239,14 +239,14 @@ function buildSubjects() {
     },
     {
       id: 'lprf2', name: 'Legislação Relativa à PRF', short: 'Leg. PRF II', block: 'Específicos', simTotalQ: 4, weight: 6, color: '#ca8a04',
-      note: '4/60q no simulado (6,7% obj · Específicos) · altíssimo ROI: 1 tópico para 4 questões',
+      note: '4/60q no simulado (6,7% obj · Específicos) · 1 tópico principal',
       topics: [
         mk('lprf2_1', '2. Decreto nº 1.655/95 - Art. 20 do CTB', 'S', 100.0, 0, ['lprf1_1'], [], 4)
       ]
     },
     {
       id: 'lprf1', name: 'Legislação Relativa à Polícia Rodoviária Federal', short: 'Leg. PRF I', block: 'Específicos', simTotalQ: 2, weight: 3, color: '#eab308',
-      note: '2/60q no simulado (3,3% obj · Específicos) · base constitucional que desbloqueia o Decreto 1.655/95',
+      note: '2/60q no simulado (3,3% obj · Específicos) · base constitucional que destrava o Decreto 1.655/95',
       topics: [
         mk('lprf1_1', '1. O Perfil Constitucional da PRF e suas Funções Institucionais', 'S', 100.0, 0, [], [], 2)
       ]
@@ -335,6 +335,8 @@ function createDefaultState() {
     shields: 1,
     shieldedDays: [],
     shieldRewardDates: [],
+    pinnedTopics: [],
+    postSessionCfg: { minNetPct: 60, maxWrong: 4 },
     equippedTitle: { subjId: 'port', rankIdx: 0 },
     unlockedTitleRanks: unlocked,
     owned: ['out_paisano', 'hd_none', 'bd_est', 'wp_book', 'vh_foot', 'bg_quarto'],
@@ -347,9 +349,18 @@ function createDefaultState() {
 let state = loadState();
 let raioxSubjId = 'port';
 let raioxTier = 'ALL';
+let todayQueueMode = 'optimal';
 let wardrobeCat = 'outfit';
 let currentRec = null;
+let lastPostSessionCtx = null;
 let timer = { mode: '50', running: false, sec: 3000, elapsed: 0, iv: null };
+
+let analyticsUI = {
+  radarSubjId: 'port',
+  diagFilter: 'ALL',
+  modeSubjFilter: 'ALL',
+  forcePreviewSim: false
+};
 
 function loadState() {
   try {
@@ -363,6 +374,8 @@ function loadState() {
         shields: typeof p.shields === 'number' ? Math.min(3, Math.max(0, p.shields)) : 1,
         shieldedDays: Array.isArray(p.shieldedDays) ? p.shieldedDays : [],
         shieldRewardDates: Array.isArray(p.shieldRewardDates) ? p.shieldRewardDates : [],
+        pinnedTopics: Array.isArray(p.pinnedTopics) ? p.pinnedTopics : [],
+        postSessionCfg: { ...d.postSessionCfg, ...(p.postSessionCfg || {}) },
         equipped: { ...d.equipped, ...(p.equipped || {}) },
         subjects: p.subjects?.length ? p.subjects : d.subjects
       };
@@ -523,8 +536,8 @@ function findTopicGlobal(topicId) {
   return null;
 }
 
-function getTopicMetrics(topicId) {
-  const ss = state.sessions.filter(s => s.topicId === topicId);
+function getTopicMetrics(topicId, sessionsSource = state.sessions) {
+  const ss = sessionsSource.filter(s => s.topicId === topicId);
   const min = ss.reduce((a, x) => a + x.min, 0);
   const r = ss.reduce((a, x) => a + x.r, 0);
   const w = ss.reduce((a, x) => a + x.w, 0);
@@ -560,6 +573,7 @@ function getDownstreamTrailValue(topicId) {
   const queue = [{ id: topicId, depth: 0 }];
   let unlockCount = 0;
   let weightedGlobalPct = 0;
+  const directUnlocks = [];
 
   while (queue.length) {
     const { id, depth } = queue.shift();
@@ -571,6 +585,7 @@ function getDownstreamTrailValue(topicId) {
           visited.add(t.id);
           if (!t.done) {
             unlockCount++;
+            if (depth === 0) directUnlocks.push(t.name);
             const p = getTopicStrategicProfile(s, t);
             weightedGlobalPct += p.globalPct * Math.pow(0.68, depth);
           }
@@ -579,7 +594,7 @@ function getDownstreamTrailValue(topicId) {
       });
     });
   }
-  return { unlockCount, weightedGlobalPct };
+  return { unlockCount, weightedGlobalPct, directUnlocks };
 }
 
 function isTopicBaseSatisfied(topic) {
@@ -609,8 +624,8 @@ function getPrereqStatus(topic) {
   return { status: 'locked', missing, inProgress, label: `🔒 Requer: ${missing[0].name.slice(0, 36)}...` };
 }
 
-function getSubjectMetrics(subj) {
-  const ss = state.sessions.filter(s => s.subjId === subj.id);
+function getSubjectMetrics(subj, sessionsSource = state.sessions) {
+  const ss = sessionsSource.filter(s => s.subjId === subj.id);
   const min = ss.reduce((a, x) => a + x.min, 0);
   const r = ss.reduce((a, x) => a + x.r, 0);
   const w = ss.reduce((a, x) => a + x.w, 0);
@@ -643,6 +658,7 @@ function computeQueue() {
     if (!rv.done && rv.due <= todayKey()) dueMap[rv.topicId] = (dueMap[rv.topicId] || 0) + 1;
   });
 
+  const pinnedSet = new Set(state.pinnedTopics || []);
   const recentSubjs = state.sessions.slice(-5).map(s => s.subjId);
   const recentCounts = {};
   recentSubjs.forEach(id => { recentCounts[id] = (recentCounts[id] || 0) + 1; });
@@ -659,13 +675,14 @@ function computeQueue() {
       const m = getTopicMetrics(t.id);
       const tc = TIER_CFG[t.tier] || TIER_CFG.B;
       const prof = getTopicStrategicProfile(subj, t);
-      const trail = !t.done ? getDownstreamTrailValue(t.id) : { unlockCount: 0, weightedGlobalPct: 0 };
+      const trail = !t.done ? getDownstreamTrailValue(t.id) : { unlockCount: 0, weightedGlobalPct: 0, directUnlocks: [] };
 
       const weightPart = subj.weight * 2.1 + blockBonus;
       const tierPart = tc.boost;
       const incPart = prof.incScore;
       const trailUnlockPart = Math.min(34, trail.weightedGlobalPct * 4.5 + Math.min(4, trail.unlockCount) * 3.5);
       const revPart = dueMap[t.id] ? 46 : 0;
+      const pinBonus = pinnedSet.has(t.id) ? 70 : 0;
 
       let cebraspeRiskPart = 0;
       if (m.netPct === null) cebraspeRiskPart = t.done ? 4 : 18;
@@ -674,33 +691,38 @@ function computeQueue() {
       else if (m.netPct < 75) cebraspeRiskPart = (78 - m.netPct) * 0.9;
 
       const progressPenalty = pre.status === 'progress' ? -18 : 0;
-      const donePen = (t.done && !revPart && (m.netPct === null || m.netPct >= 75)) ? -40 : 0;
-      const rlmPen = (subj.maintenanceMode && !revPart && (m.netPct === null || m.netPct >= 60)) ? -14 : 0;
+      const donePen = (t.done && !revPart && !pinBonus && (m.netPct === null || m.netPct >= 75)) ? -40 : 0;
+      const rlmPen = (subj.maintenanceMode && !revPart && !pinBonus && (m.netPct === null || m.netPct >= 60)) ? -14 : 0;
       const seqTieBreaker = Math.max(0, 8 - tIdx * 0.35);
 
       const score = Math.max(1, Math.round(
-        weightPart + tierPart + incPart + trailUnlockPart + revPart + cebraspeRiskPart +
+        weightPart + tierPart + incPart + trailUnlockPart + revPart + pinBonus + cebraspeRiskPart +
         progressPenalty + donePen + rlmPen + subjRecencyPen + seqTieBreaker
       ));
 
       const sampleTxt = prof.sample > 0 ? ` · amostra ${prof.sample}q` : '';
-      const simTxt = t.simQ > 0 ? ` · ${t.simQ}q no simulado` : '';
+      const simTxt = t.simQ > 0 ? ` · ${t.simQ}q simulado` : '';
       let reason = '';
-      if (m.netPct !== null && m.netPct < 0) {
-        reason = `⚠️ Alerta Cebraspe (C/E): Nota Líquida negativa (${m.netPct}%). Revisar teoria e reduzir chutes antes de avançar.`;
+      if (pinBonus > 0) {
+        reason = `📌 Fixado no topo da fila de atenção pós-sessão para reforço imediato.`;
+      } else if (m.netPct !== null && m.netPct < 0) {
+        reason = `⚠️ Nota Líquida negativa (${m.netPct}%). Revisar base antes de avançar.`;
       } else if (revPart > 0) {
-        reason = `Base concluída + Revisão espaçada vencida! Consolidar agora para evitar perda líquida no padrão C/E.`;
+        reason = `Revisão espaçada vencida — consolidar agora para proteger nota líquida.`;
       } else if (m.netPct !== null && m.netPct < 75) {
-        reason = `Base liberada + Nota Líquida em ${m.netPct}% (meta Cebraspe ≥ 75%). Reforçar com bateria de itens C/E.`;
-      } else if (pre.status === 'progress') {
-        reason = `${pre.label} — finalize o pré-requisito para consolidar este avanço na trilha.`;
+        reason = `Nota Líquida em ${m.netPct}% (meta ≥ 75%). Reforçar com bateria C/E.`;
       } else if (trail.unlockCount > 0 && trail.weightedGlobalPct >= 2.5) {
-        reason = `Base estratégica de trilha: vale ~${prof.globalPct.toFixed(1).replace('.', ',')}% agora e destrava +${trail.unlockCount} tópico(s) (~${trail.weightedGlobalPct.toFixed(1).replace('.', ',')}% da prova${simTxt}).`;
+        reason = `Tópico-base: vale ~${prof.globalPct.toFixed(1).replace('.', ',')}% e destrava +${trail.unlockCount} dependente(s) (~${trail.weightedGlobalPct.toFixed(1).replace('.', ',')}% da prova${simTxt}).`;
       } else {
-        reason = `Base liberada + Impacto global de ~${prof.globalPct.toFixed(2).replace('.', ',')}% (${prof.internalPct.toFixed(1).replace('.', ',')}% em ${subj.short}, Peso ${subj.weight}${sampleTxt}${simTxt}).`;
+        reason = `Impacto global ~${prof.globalPct.toFixed(2).replace('.', ',')}% (${prof.internalPct.toFixed(1).replace('.', ',')}% em ${subj.short}, Peso ${subj.weight}${sampleTxt}${simTxt}).`;
       }
 
-      unlockedCandidates.push({ subj, topic: t, pre, prof, trail, score, reason, hasRev: revPart > 0, isRisk: m.netPct !== null && m.netPct < 50 });
+      unlockedCandidates.push({
+        subj, topic: t, pre, prof, trail, score, reason,
+        hasRev: revPart > 0,
+        isPinned: pinBonus > 0,
+        isRisk: m.netPct !== null && m.netPct < 50
+      });
     });
   });
 
@@ -709,12 +731,32 @@ function computeQueue() {
   const out = [], seen = {};
   for (const item of unlockedCandidates) {
     const c = seen[item.subj.id] || 0;
-    if (out.length < 4 && c >= 1) continue;
+    if (!item.isPinned && out.length < 4 && c >= 1) continue;
     if (c >= 2) continue;
     out.push(item); seen[item.subj.id] = c + 1;
     if (out.length >= 5) break;
   }
   return out;
+}
+
+function computeTopUnlockers(limit = 6) {
+  const list = [];
+  state.subjects.forEach(subj => {
+    subj.topics.forEach(t => {
+      if (t.done) return;
+      const pre = getPrereqStatus(t);
+      if (pre.status === 'locked') return;
+      const trail = getDownstreamTrailValue(t.id);
+      if (trail.unlockCount <= 0) return;
+      const prof = getTopicStrategicProfile(subj, t);
+      list.push({
+        subj, topic: t, pre, prof, trail,
+        unlockScore: trail.unlockCount * 15 + trail.weightedGlobalPct * 4 + subj.weight
+      });
+    });
+  });
+  list.sort((a, b) => b.unlockScore - a.unlockScore);
+  return list.slice(0, limit);
 }
 
 // =========================================================================
@@ -845,7 +887,7 @@ function renderAvatarSVG(eq, viewBox = '0 0 440 320', full = true) {
 }
 
 // =========================================================================
-// 8. ACTIONS: SESSIONS, MISSIONS, TITLES, STORE, BATTLE PASS, DEMO
+// 8. ACTIONS: SESSIONS, POST-SESSION MODE, MISSIONS, TITLES, STORE, DEMO
 // =========================================================================
 function calcRewards(subj, topic, min, type, r, w, done, essayScore) {
   const tier = topic?.tier || 'B';
@@ -892,6 +934,72 @@ function checkNewTitles() {
   }
 }
 
+function togglePostSessionConfig() {
+  const box = document.getElementById('post-session-settings');
+  if (!box) return;
+  const open = box.style.display === 'none';
+  box.style.display = open ? 'block' : 'none';
+  if (open) {
+    document.getElementById('cfg-min-net').value = state.postSessionCfg?.minNetPct ?? 60;
+    document.getElementById('cfg-max-wrong').value = state.postSessionCfg?.maxWrong ?? 4;
+  }
+}
+
+function savePostSessionConfig() {
+  const minNet = parseInt(document.getElementById('cfg-min-net').value, 10);
+  const maxW = parseInt(document.getElementById('cfg-max-wrong').value, 10);
+  state.postSessionCfg = {
+    minNetPct: Number.isFinite(minNet) ? Math.max(-100, Math.min(100, minNet)) : 60,
+    maxWrong: Number.isFinite(maxW) ? Math.max(1, Math.min(100, maxW)) : 4
+  };
+  saveState();
+  showToast('⚙️ Gatilho Salvo', `Alerta se líq. < ${state.postSessionCfg.minNetPct}% ou erradas ≥ ${state.postSessionCfg.maxWrong}.`);
+}
+
+function openPostSessionModal(subj, topic, r, w, net, netPct) {
+  lastPostSessionCtx = { subjId: subj.id, subjShort: subj.short, topicId: topic.id, topicName: topic.name };
+  document.getElementById('ps-stat-pill').textContent = `${r}C / ${w}E · Líq: ${net} (${netPct}%)`;
+  document.getElementById('ps-topic-title').textContent = `${subj.short}: ${topic.name}`;
+  document.getElementById('ps-summary').textContent = `Desempenho abaixo do limite configurado (meta ≥ ${state.postSessionCfg.minNetPct}% líq. e < ${state.postSessionCfg.maxWrong} erros). Escolha uma ação imediata:`;
+  document.getElementById('modal-post-session').classList.add('open');
+}
+
+function postSessionScheduleRev(days) {
+  if (!lastPostSessionCtx) return;
+  state.revisions.push({
+    id: `rv_ps_${Date.now()}_${days}`,
+    subjId: lastPostSessionCtx.subjId,
+    topicId: lastPostSessionCtx.topicId,
+    topicName: lastPostSessionCtx.topicName,
+    stage: days === 1 ? '24h (Reforço)' : `${days}d (Reforço)`,
+    due: toKey(addDays(new Date(), days)),
+    done: false
+  });
+  saveState();
+  closeModal('modal-post-session');
+  renderAll();
+  showToast('🧠 Revisão Curta Agendada', `Marcada para daqui a ${days === 1 ? '24h' : days + ' dias'}.`);
+}
+
+function postSessionBoostTopic() {
+  if (!lastPostSessionCtx) return;
+  const arr = state.pinnedTopics || [];
+  if (!arr.includes(lastPostSessionCtx.topicId)) {
+    state.pinnedTopics = [lastPostSessionCtx.topicId, ...arr].slice(0, 5);
+  }
+  saveState();
+  closeModal('modal-post-session');
+  renderAll();
+  showToast('📌 Enviado ao Topo da Fila', `${lastPostSessionCtx.subjShort} priorizado em "Hoje".`);
+}
+
+function unpinTopic(topicId) {
+  state.pinnedTopics = (state.pinnedTopics || []).filter(id => id !== topicId);
+  saveState();
+  renderToday();
+  showToast('📌 Removido do Topo', 'O tópico voltou à ordenação padrão.');
+}
+
 function submitSession(e) {
   e.preventDefault();
   const subjId = document.getElementById('log-subject').value;
@@ -914,9 +1022,12 @@ function submitSession(e) {
   const now = new Date();
   state.sessions.push({
     id: 's_' + Date.now(), subjId, topicId, topicName: topic.name, type, min, r, w, essayScore,
-    xp: rew.xp, cr: rew.cr, date: now.toISOString()
+    xp: rew.xp, cr: rew.cr, date: now.toISOString(), isReal: true
   });
-  if (done) topic.done = true;
+  if (done) {
+    topic.done = true;
+    state.pinnedTopics = (state.pinnedTopics || []).filter(id => id !== topicId);
+  }
 
   const revs = (TIER_CFG[topic.tier] || TIER_CFG.B).revs;
   revs.forEach(d => {
@@ -932,12 +1043,19 @@ function submitSession(e) {
   checkNewTitles();
   checkConsistencyRewards();
 
+  const cfg = state.postSessionCfg || { minNetPct: 60, maxWrong: 4 };
+  const needsPostAlert = rew.tot > 0 && (rew.netPct < cfg.minNetPct || w >= cfg.maxWrong);
+
   document.getElementById('log-right').value = 0;
   document.getElementById('log-wrong').value = 0;
   document.getElementById('log-essay-score').value = '';
   document.getElementById('log-done').checked = false;
   resetTimer();
   renderAll();
+
+  if (needsPostAlert) {
+    openPostSessionModal(subj, topic, r, w, rew.net, rew.netPct);
+  }
 }
 
 function getMissions() {
@@ -1084,7 +1202,7 @@ function simulateDemo() {
     state.sessions.push({
       id: `demo_${Date.now()}_${i}`, subjId: ds.s, topicId: ds.t, topicName: tp.name,
       type: ds.type, min: ds.m, r: ds.r, w: ds.w, essayScore: ds.es || null,
-      xp: rew.xp, cr: rew.cr, date: addDays(now, -ds.d).toISOString()
+      xp: rew.xp, cr: rew.cr, date: addDays(now, -ds.d).toISOString(), isReal: true
     });
     if (ds.done) tp.done = true;
     totXp += rew.xp; totCr += rew.cr;
@@ -1104,6 +1222,496 @@ function simulateDemo() {
   awardXP(totXp, totCr, '⚡ Progresso Demo Injetado!');
   checkConsistencyRewards();
   renderAll();
+}
+
+// =========================================================================
+// 8B. ANALYTICS ENGINE: BOTTLENECKS, BASE VS NOISE, MODES, ROI & RADAR
+// =========================================================================
+function buildPreviewAnalyticsData() {
+  const now = new Date();
+  const sampleSessions = [
+    { id: 'sim_1', subjId: 'port', topicId: 'port_14', topicName: '14. Compreensão e interpretação de textos', type: 'Questões Cebraspe', min: 70, r: 26, w: 12, essayScore: null, date: addDays(now, -5).toISOString(), isSim: true },
+    { id: 'sim_2', subjId: 'port', topicId: 'port_12', topicName: '12. Mecanismos de coesão textuais. Reescrita de frases e parágrafos. Reorganização de orações e períodos', type: 'Teoria', min: 95, r: 12, w: 8, essayScore: null, date: addDays(now, -3).toISOString(), isSim: true },
+    { id: 'sim_3', subjId: 'port', topicId: 'port_11', topicName: '11. Regência Verbal, Nominal e Crase', type: 'Revisão', min: 40, r: 16, w: 4, essayScore: null, date: addDays(now, -1).toISOString(), isSim: true },
+    { id: 'sim_4', subjId: 'red', topicId: 'red_1', topicName: '1. Teoria Geral da Produção Textual - Aspectos Estruturais', type: 'Redação', min: 80, r: 0, w: 0, essayScore: 22.5, date: addDays(now, -4).toISOString(), isSim: true },
+    { id: 'sim_5', subjId: 'red', topicId: 'red_5', topicName: '5. Rodada de Temas', type: 'Redação', min: 85, r: 0, w: 0, essayScore: 26.0, date: addDays(now, -1).toISOString(), isSim: true },
+    { id: 'sim_6', subjId: 'dadm', topicId: 'dadm_5', topicName: '5. Ato administrativo', type: 'Questões Cebraspe', min: 65, r: 22, w: 10, essayScore: null, date: addDays(now, -4).toISOString(), isSim: true },
+    { id: 'sim_7', subjId: 'dadm', topicId: 'dadm_6', topicName: '6. Licitações e Contratos Administrativos. Lei nº 14.133/2021 (licitações - parte 1)', type: 'Teoria', min: 110, r: 8, w: 7, essayScore: null, date: addDays(now, -2).toISOString(), isSim: true },
+    { id: 'sim_8', subjId: 'dadm', topicId: 'dadm_1', topicName: '1. Princípios básicos da administração', type: 'Revisão', min: 30, r: 18, w: 2, essayScore: null, date: addDays(now, -1).toISOString(), isSim: true },
+    { id: 'sim_9', subjId: 'dcon', topicId: 'dcon_4', topicName: '4. Direitos e deveres individuais e coletivos', type: 'Questões Cebraspe', min: 60, r: 24, w: 6, essayScore: null, date: addDays(now, -3).toISOString(), isSim: true },
+    { id: 'sim_10', subjId: 'dcon', topicId: 'dcon_9', topicName: '9. Organização do Estado (Art. 18 ao 36)', type: 'Questões Cebraspe', min: 55, r: 14, w: 12, essayScore: null, date: addDays(now, -2).toISOString(), isSim: true },
+    { id: 'sim_11', subjId: 'adm', topicId: 'adm_2', topicName: '2. Características das organizações formais modernas: estrutura organizacional e departamentalização', type: 'Questões Cebraspe', min: 50, r: 21, w: 5, essayScore: null, date: addDays(now, -2).toISOString(), isSim: true },
+    { id: 'sim_12', subjId: 'arq', topicId: 'arq_1', topicName: '1. Introdução à Arquivologia e Fundamentos Arquivísticos', type: 'Questões Cebraspe', min: 45, r: 20, w: 4, essayScore: null, date: addDays(now, -2).toISOString(), isSim: true },
+    { id: 'sim_13', subjId: 'info', topicId: 'info_2', topicName: '2. Conceitos de tecnologia de informação: Segurança da Informação (Parte I)', type: 'Teoria', min: 85, r: 9, w: 8, essayScore: null, date: addDays(now, -3).toISOString(), isSim: true },
+    { id: 'sim_14', subjId: 'etica', topicId: 'etica_1', topicName: '1. Ética e moral. Ética e função pública', type: 'Questões Cebraspe', min: 35, r: 20, w: 3, essayScore: null, date: addDays(now, -1).toISOString(), isSim: true },
+    { id: 'sim_15', subjId: 'rlm', topicId: 'rlm_1', topicName: '1. Estruturas Lógicas - Cebraspe', type: 'Questões Cebraspe', min: 40, r: 19, w: 3, essayScore: null, date: addDays(now, -2).toISOString(), isSim: true },
+    { id: 'sim_16', subjId: 'lprf2', topicId: 'lprf2_1', topicName: '2. Decreto nº 1.655/95 - Art. 20 do CTB', type: 'Questões Cebraspe', min: 30, r: 11, w: 7, essayScore: null, date: addDays(now, -1).toISOString(), isSim: true }
+  ];
+
+  const simDoneIds = new Set(['port_2', 'dadm_1', 'dcon_1', 'adm_1', 'arq_1', 'info_1', 'etica_1', 'lprf1_1']);
+  return { sessions: sampleSessions, doneIds: simDoneIds };
+}
+
+function getAnalyticsSource() {
+  const hasReal = Array.isArray(state.sessions) && state.sessions.length > 0;
+  if (hasReal && !analyticsUI.forcePreviewSim) {
+    return { sessions: state.sessions, doneIds: null, isSimulated: false, hasReal: true };
+  }
+  const preview = buildPreviewAnalyticsData();
+  return { sessions: preview.sessions, doneIds: preview.doneIds, isSimulated: true, hasReal };
+}
+
+function computeTopicDiagnostics(source) {
+  const rows = [];
+  state.subjects.forEach(subj => {
+    subj.topics.forEach(t => {
+      const m = getTopicMetrics(t.id, source.sessions);
+      const prof = getTopicStrategicProfile(subj, t);
+      const trail = getDownstreamTrailValue(t.id);
+      const isDone = source.doneIds ? (source.doneIds.has(t.id) || t.done) : t.done;
+
+      const netFactor = m.tot > 0
+        ? Math.max(0, (75 - m.netPct) / 100)
+        : (isDone ? 0.25 : 0.78);
+
+      const incidenceIndex = Math.min(100, (prof.globalPct * 5.2) + (prof.internalPct * 0.45) + (t.simQ || 0) * 6);
+      const prereqIndex = Math.min(100, trail.unlockCount * 22 + trail.weightedGlobalPct * 6);
+      const exposureWeight = Math.max(8, incidenceIndex * 0.65 + prereqIndex * 0.35 + (subj.weight * 1.4));
+      const bottleneckScore = Math.round(exposureWeight * (0.35 + netFactor * 1.25));
+
+      let diagType = 'BALANCED';
+      let diagLabel = '✅ Saudável';
+      let diagReason = 'Desempenho adequado ou baixa exposição crítica no momento.';
+
+      if (m.tot > 0 && m.tot < 15 && m.netPct < 65) {
+        diagType = 'BASE';
+        diagLabel = '🧱 Lacuna de Base';
+        diagReason = `${m.tot}q com nota líquida de ${m.netPct}%. Reforçar teoria e lei seca antes de ampliar bateria.`;
+      } else if (m.tot >= 15 && m.netPct < 65) {
+        diagType = 'NOISE';
+        diagLabel = '🎯 Ruído / Chute';
+        diagReason = `${m.tot}q resolvidas com líquida em ${m.netPct}%. Revisar enunciados, chutes e revisão espaçada.`;
+      } else if (m.tot === 0 && !isDone && (prof.globalPct >= 1.2 || trail.unlockCount > 0)) {
+        diagType = 'BASE';
+        diagLabel = '🧱 Lacuna de Base';
+        diagReason = `Sem questões em tópico relevante (${trail.unlockCount > 0 ? `destrava +${trail.unlockCount}` : `~${prof.globalPct.toFixed(1)}% da prova`}).`;
+      }
+
+      const action = diagType === 'NOISE'
+        ? 'Caderno de erros C/E + revisão 24h/7d'
+        : diagType === 'BASE'
+          ? 'Teoria/Lei Seca enxuta + 15–20 questões C/E'
+          : 'Manutenção periódica';
+
+      rows.push({
+        subj, topic: t, m, prof, trail, isDone,
+        bottleneckScore, diagType, diagLabel, diagReason, action
+      });
+    });
+  });
+
+  rows.sort((a, b) => b.bottleneckScore - a.bottleneckScore);
+  return rows;
+}
+
+function computeStudyModesAnalytics(source, subjFilter = 'ALL') {
+  const modes = [
+    { key: 'Questões Cebraspe', label: '📝 Questões Cebraspe' },
+    { key: 'Teoria', label: '📖 Teoria / Lei Seca' },
+    { key: 'Revisão', label: '🧠 Revisão' },
+    { key: 'Redação', label: '✍️ Redação (0–30)' }
+  ];
+
+  const filtered = source.sessions.filter(s => subjFilter === 'ALL' || s.subjId === subjFilter);
+
+  const stats = modes.map(md => {
+    const ss = filtered.filter(s =>
+      md.key === 'Redação'
+        ? (s.type === 'Redação' || s.subjId === 'red' || s.essayScore !== null)
+        : s.type === md.key
+    );
+    const min = ss.reduce((a, x) => a + (x.min || 0), 0);
+    const r = ss.reduce((a, x) => a + (x.r || 0), 0);
+    const w = ss.reduce((a, x) => a + (x.w || 0), 0);
+    const tot = r + w;
+    const net = r - w;
+    const netPct = tot > 0 ? Math.round((net / tot) * 100) : null;
+    const netPerMin = min > 0 ? (net / min).toFixed(2) : '0.00';
+    const essays = ss.filter(x => typeof x.essayScore === 'number' && !Number.isNaN(x.essayScore));
+    const avgEssay = essays.length
+      ? (essays.reduce((a, x) => a + x.essayScore, 0) / essays.length).toFixed(1)
+      : null;
+
+    return {
+      ...md,
+      min,
+      netPct,
+      netPerMin,
+      avgEssay,
+      scoresSeries: essays.map(x => x.essayScore)
+    };
+  });
+
+  const theoryMin = stats.find(x => x.key === 'Teoria')?.min || 0;
+  const questMin = stats.find(x => x.key === 'Questões Cebraspe')?.min || 0;
+  let balanceAlert = 'Equilíbrio saudável entre leitura/teoria e resolução de questões.';
+  if (theoryMin > questMin * 1.45 && theoryMin >= 60) {
+    balanceAlert = `⚠️ Excesso de teoria passiva (${theoryMin}m em Teoria vs. ${questMin}m em Questões). Converta tempo em baterias Cebraspe (C/E).`;
+  } else if (questMin > theoryMin * 2.5 && questMin >= 90 && (stats[0].netPct ?? 100) < 60) {
+    balanceAlert = `⚠️ Alto volume de questões (${questMin}m) com rendimento líquido baixo (${stats[0].netPct ?? '--'}%). Consolide a base.`;
+  }
+
+  return { stats, balanceAlert };
+}
+
+function computeSubjectRadarData(source) {
+  const diagRows = computeTopicDiagnostics(source);
+  return state.subjects.map(subj => {
+    const m = getSubjectMetrics(subj, source.sessions);
+    const covRatio = m.done / Math.max(1, m.totalTopics);
+    const netNorm = m.netPct !== null
+      ? Math.max(5, Math.min(100, Math.round(((m.netPct + 100) / 200) * 100)))
+      : (subj.id === 'red' && m.avgEssay > 0
+          ? Math.max(10, Math.min(100, Math.round((m.avgEssay / 30) * 100)))
+          : Math.max(12, Math.min(85, Math.round(25 + covRatio * 55))));
+
+    const combinedIndex = Math.round(netNorm * 0.72 + (covRatio * 100) * 0.28);
+    const topGap = diagRows.find(d => d.subj.id === subj.id);
+
+    const lockedTrailTopics = subj.topics.filter(t => !t.done && getPrereqStatus(t).status === 'locked').length;
+    let distortionNote = 'Alinhado';
+    if (m.min >= 90 && (m.netPct !== null && m.netPct < 55)) {
+      distortionNote = '⚠️ Muitas horas com nota líquida baixa';
+    } else if (m.min === 0 && subj.weight >= 8) {
+      distortionNote = '⏳ Sem horas registradas em frente relevante';
+    } else if (lockedTrailTopics >= 3 && covRatio < 0.35) {
+      distortionNote = `🔒 ${lockedTrailTopics} tópicos aguardando base`;
+    }
+
+    return {
+      subj,
+      min: m.min,
+      netPct: m.netPct,
+      cov: m.cov,
+      done: m.done,
+      totalTopics: m.totalTopics,
+      combinedIndex,
+      topGap,
+      distortionNote
+    };
+  });
+}
+
+function renderBombaPatchRadarSVG(radarItems, selectedId) {
+  const n = radarItems.length;
+  if (!n) return '<div class="card-sub">Sem disciplinas para exibir.</div>';
+
+  const cx = 220, cy = 195, maxR = 124;
+  const levels = [0.25, 0.5, 0.75, 1.0];
+
+  const getPt = (idx, ratio) => {
+    const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+    const r = maxR * Math.max(0.04, Math.min(1, ratio));
+    return {
+      x: +(cx + r * Math.cos(angle)).toFixed(1),
+      y: +(cy + r * Math.sin(angle)).toFixed(1)
+    };
+  };
+
+  let gridSvg = '';
+  levels.forEach(lv => {
+    const pts = radarItems.map((_, i) => {
+      const p = getPt(i, lv);
+      return `${p.x},${p.y}`;
+    }).join(' ');
+    gridSvg += `<polygon points="${pts}" fill="none" stroke="var(--radar-grid)" stroke-width="1.2" />`;
+  });
+
+  const targetPts = radarItems.map((_, i) => {
+    const p = getPt(i, 0.78);
+    return `${p.x},${p.y}`;
+  }).join(' ');
+  gridSvg += `<polygon points="${targetPts}" fill="none" stroke="var(--radar-target)" stroke-width="1.2" stroke-dasharray="4 3" />`;
+
+  let axesSvg = '';
+  let labelsSvg = '';
+  radarItems.forEach((item, i) => {
+    const outer = getPt(i, 1);
+    const lblPt = getPt(i, 1.24);
+    const isSel = item.subj.id === selectedId;
+    axesSvg += `<line x1="${cx}" y1="${cy}" x2="${outer.x}" y2="${outer.y}" stroke="var(--radar-axis)" stroke-width="1" />`;
+
+    let anchor = 'middle';
+    if (lblPt.x < cx - 14) anchor = 'end';
+    else if (lblPt.x > cx + 14) anchor = 'start';
+
+    labelsSvg += `
+      <text x="${lblPt.x}" y="${lblPt.y + 4}" text-anchor="${anchor}"
+        class="radar-vertex-label ${isSel ? 'active' : ''}"
+        onclick="selectRadarSubject('${item.subj.id}')">${item.subj.short}</text>`;
+  });
+
+  const shapePts = radarItems.map((item, i) => {
+    const p = getPt(i, item.combinedIndex / 100);
+    return `${p.x},${p.y}`;
+  }).join(' ');
+
+  let dotsSvg = '';
+  radarItems.forEach((item, i) => {
+    const p = getPt(i, item.combinedIndex / 100);
+    const isSel = item.subj.id === selectedId;
+    dotsSvg += `
+      <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 6.5 : 4.5}"
+        fill="${isSel ? 'var(--gold-bright)' : item.subj.color}"
+        stroke="var(--bg-surface)" stroke-width="1.8"
+        class="radar-vertex"
+        onmouseenter="selectRadarSubject('${item.subj.id}')"
+        onclick="selectRadarSubject('${item.subj.id}')">
+        <title>${item.subj.name}: Forma ${item.combinedIndex}/100 · Líq ${item.netPct !== null ? item.netPct + '%' : '--'} · ${item.cov}% edital</title>
+      </circle>`;
+  });
+
+  return `
+    <svg viewBox="0 0 440 390" class="radar-svg" xmlns="http://www.w3.org/2000/svg">
+      ${gridSvg}
+      ${axesSvg}
+      <polygon points="${shapePts}" fill="var(--radar-fill)" stroke="var(--radar-stroke)" stroke-width="2.4" />
+      ${dotsSvg}
+      ${labelsSvg}
+    </svg>`;
+}
+
+function selectRadarSubject(subjId) {
+  analyticsUI.radarSubjId = subjId;
+  renderAnalyticsSuite();
+}
+
+function setAnalyticsDiagFilter(filter) {
+  analyticsUI.diagFilter = filter;
+  renderAnalyticsSuite();
+}
+
+function setAnalyticsModeFilter(subjId) {
+  analyticsUI.modeSubjFilter = subjId;
+  renderAnalyticsSuite();
+}
+
+function toggleAnalyticsPreviewSim() {
+  analyticsUI.forcePreviewSim = !analyticsUI.forcePreviewSim;
+  renderAnalyticsSuite();
+}
+
+function renderAnalyticsSuite() {
+  const host = document.getElementById('analytics-suite-host');
+  if (!host) return;
+
+  const source = getAnalyticsSource();
+  const radarItems = computeSubjectRadarData(source);
+  if (!radarItems.some(x => x.subj.id === analyticsUI.radarSubjId)) {
+    analyticsUI.radarSubjId = radarItems[0]?.subj.id || 'port';
+  }
+  const activeRadar = radarItems.find(x => x.subj.id === analyticsUI.radarSubjId) || radarItems[0];
+
+  const diagRows = computeTopicDiagnostics(source);
+  const top5Weak = diagRows.slice(0, 5);
+  const filteredDiag = diagRows.filter(d => {
+    if (analyticsUI.diagFilter === 'BASE') return d.diagType === 'BASE';
+    if (analyticsUI.diagFilter === 'NOISE') return d.diagType === 'NOISE';
+    return d.diagType !== 'BALANCED';
+  }).slice(0, 6);
+
+  const modesData = computeStudyModesAnalytics(source, analyticsUI.modeSubjFilter);
+
+  const badgeHtml = source.isSimulated
+    ? `<span class="badge badge-accent">🧪 Dados de Exemplo (PRF)</span>`
+    : `<span class="badge prereq-unlocked">✅ Dados Reais Registrados</span>`;
+
+  const toggleSimBtn = source.hasReal
+    ? `<button onclick="toggleAnalyticsPreviewSim()" class="btn btn-ghost btn-sm">${analyticsUI.forcePreviewSim ? 'Ver Dados Reais' : 'Comparar Exemplo'}</button>`
+    : `<button onclick="simulateDemo()" class="btn btn-primary btn-sm">⚡ Carregar Demo</button>`;
+
+  host.innerHTML = `
+    <div class="analytics-banner ${source.isSimulated ? 'is-sim' : ''}">
+      <div class="tags-row">
+        ${badgeHtml}
+        <span class="card-sub">${source.isSimulated ? 'Base de exemplo para visualizar o diagnóstico antes de registrar sessões.' : 'Métricas calculadas sobre suas sessões salvas.'}</span>
+      </div>
+      ${toggleSimBtn}
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="row-between" style="margin-bottom:12px">
+        <div>
+          <h3 class="card-title"> Radar por Disciplina </h3>
+          <p class="card-sub">Polígono dinâmico de ${radarItems.length} eixos (tracejado dourado = meta 78 pts). Clique em um vértice.</p>
+        </div>
+        <span class="badge badge-accent">Forma (0–100)</span>
+      </div>
+
+      <div class="radar-layout">
+        <div>
+          <div class="radar-stage">${renderBombaPatchRadarSVG(radarItems, activeRadar?.subj.id)}</div>
+          <div class="radar-legend">
+            ${radarItems.map(it => `
+              <button class="radar-legend-btn ${it.subj.id === activeRadar?.subj.id ? 'active' : ''}"
+                onclick="selectRadarSubject('${it.subj.id}')">${it.subj.short} (${it.combinedIndex})</button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${activeRadar ? `
+          <div class="radar-detail-box">
+            <div class="row-between">
+              <span style="font-size:0.94rem;font-weight:900;color:${activeRadar.subj.color}">${activeRadar.subj.name}</span>
+              <span class="badge badge-accent">Forma: ${activeRadar.combinedIndex}/100</span>
+            </div>
+            <div class="grid-2" style="gap:8px">
+              <div class="sub-box">
+                <div class="mini-label">Nota Líquida</div>
+                <div style="font-size:1.05rem;font-weight:900;color:var(--cyan)">${activeRadar.netPct !== null ? activeRadar.netPct + '%' : '--'}</div>
+              </div>
+              <div class="sub-box">
+                <div class="mini-label">Tempo Líquido</div>
+                <div style="font-size:1.05rem;font-weight:900">${Math.floor(activeRadar.min / 60)}h ${String(activeRadar.min % 60).padStart(2, '0')}m</div>
+              </div>
+              <div class="sub-box">
+                <div class="mini-label">Edital</div>
+                <div style="font-size:1.05rem;font-weight:900;color:var(--gold-bright)">${activeRadar.cov}% (${activeRadar.done}/${activeRadar.totalTopics})</div>
+              </div>
+              <div class="sub-box">
+                <div class="mini-label">Peso na Prova</div>
+                <div style="font-size:1.05rem;font-weight:900">${activeRadar.subj.weight}% (${activeRadar.subj.block})</div>
+              </div>
+            </div>
+            <div class="callout">
+              <div class="mini-label" style="margin-bottom:3px">Principal Gargalo</div>
+              <div style="font-size:0.8rem;font-weight:700">${activeRadar.topGap ? activeRadar.topGap.topic.name : 'Sem gargalos'}</div>
+              <div class="card-sub" style="margin-top:2px">${activeRadar.distortionNote}</div>
+            </div>
+            <button onclick="studyNow('${activeRadar.subj.id}','${activeRadar.topGap?.topic.id || activeRadar.subj.topics[0].id}')" class="btn btn-primary btn-sm">▶ Atacar ${activeRadar.subj.short}</button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="section-head">
+        <h3 class="card-title">🔥 Top 5 Gargalos Reais (Incidência × Desempenho Líquido)</h3>
+        <p class="card-sub">Prioriza alta incidência ou base de pré-requisito com nota líquida baixa.</p>
+      </div>
+      <div class="stack">
+        ${top5Weak.map((item, idx) => `
+          <div class="queue-item" style="align-items:flex-start">
+            <div style="display:flex;gap:10px;min-width:0">
+              <span class="q-num">#${idx + 1}</span>
+              <div style="min-width:0">
+                <div class="tags-row">
+                  <span style="font-size:0.74rem;font-weight:800;color:${item.subj.color}">${item.subj.short}</span>
+                  <span class="badge badge-accent">~${item.prof.globalPct.toFixed(1).replace('.', ',')}% prova</span>
+                  ${item.trail.unlockCount > 0 ? `<span class="badge prereq-progress">🔓 +${item.trail.unlockCount}</span>` : ''}
+                  <span class="badge ${item.m.netPct !== null && item.m.netPct < 50 ? 'prereq-locked' : 'badge-accent'}">
+                    Líq: ${item.m.netPct !== null ? item.m.netPct + '%' : 'Sem Q'}
+                  </span>
+                </div>
+                <div style="font-size:0.88rem;font-weight:800;margin-top:3px">${item.topic.name}</div>
+                <div class="card-sub" style="margin-top:2px">${item.diagReason} · <b class="txt-cyan">${item.action}</b></div>
+              </div>
+            </div>
+            <button onclick="studyNow('${item.subj.id}','${item.topic.id}')" class="btn btn-ghost btn-sm" style="flex-shrink:0">Treinar ▶</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="row-between" style="margin-bottom:12px">
+        <div>
+          <h3 class="card-title">🧪 Diagnóstico: Lacuna de Base vs. Ruído / Chute</h3>
+          <p class="card-sub">Separa falta de base teórica de erros por chute ou falta de revisão.</p>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn ${analyticsUI.diagFilter === 'ALL' ? 'active' : ''}" onclick="setAnalyticsDiagFilter('ALL')">Todos</button>
+          <button class="seg-btn ${analyticsUI.diagFilter === 'BASE' ? 'active' : ''}" onclick="setAnalyticsDiagFilter('BASE')">Base</button>
+          <button class="seg-btn ${analyticsUI.diagFilter === 'NOISE' ? 'active' : ''}" onclick="setAnalyticsDiagFilter('NOISE')">Ruído/Chute</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        ${filteredDiag.length ? filteredDiag.map(d => `
+          <div class="diag-card ${d.diagType === 'BASE' ? 'is-base' : 'is-noise'}">
+            <div class="row-between">
+              <span class="badge ${d.diagType === 'BASE' ? 'prereq-locked' : 'badge-accent'}">${d.diagLabel}</span>
+              <span class="meta-muted">${d.subj.short} · ${d.m.tot}q · Líq ${d.m.netPct !== null ? d.m.netPct + '%' : '--'}</span>
+            </div>
+            <div style="font-size:0.85rem;font-weight:800">${d.topic.name}</div>
+            <div class="card-sub">${d.diagReason}</div>
+          </div>
+        `).join('') : '<div class="card-sub">Nenhum tópico crítico neste filtro.</div>'}
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="row-between" style="margin-bottom:12px">
+        <div>
+          <h3 class="card-title">📡 Radar por Tipo de Estudo</h3>
+          <p class="card-sub">Desempenho líquido e rendimento por minuto (líq/min).</p>
+        </div>
+        <select onchange="setAnalyticsModeFilter(this.value)" class="select-compact">
+          <option value="ALL" ${analyticsUI.modeSubjFilter === 'ALL' ? 'selected' : ''}>Todas as Disciplinas</option>
+          ${state.subjects.map(s => `<option value="${s.id}" ${analyticsUI.modeSubjFilter === s.id ? 'selected' : ''}>${s.short}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="mode-grid" style="margin-bottom:10px">
+        ${modesData.stats.map(st => `
+          <div class="mode-kpi">
+            <div style="font-size:0.76rem;font-weight:800">${st.label}</div>
+            <div style="font-size:1.15rem;font-weight:900;color:var(--cyan)">
+              ${st.key === 'Redação'
+                ? (st.avgEssay ? `${st.avgEssay}/30` : '--/30')
+                : (st.netPct !== null ? `${st.netPct}%` : '--%')}
+            </div>
+            <div class="card-sub">
+              ${st.min}m · <b>${st.netPerMin}</b> líq/min
+              ${st.scoresSeries.length ? `<br/>Notas: <b>${st.scoresSeries.join(' → ')}</b>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="callout">${modesData.balanceAlert}</div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="section-head">
+        <h3 class="card-title">⚖️ Tempo Líquido vs. Retorno por Disciplina</h3>
+        <p class="card-sub">Horas investidas, cobertura do edital, nota líquida e alertas de distorção.</p>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Disciplina</th>
+              <th>Tempo Líq.</th>
+              <th>Edital</th>
+              <th>Nota Líq.</th>
+              <th>Status / Distorção</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${radarItems.map(it => `
+              <tr>
+                <td><strong style="color:${it.subj.color}">${it.subj.short}</strong> <span class="card-sub">(${it.subj.weight}%)</span></td>
+                <td><b>${Math.floor(it.min / 60)}h ${String(it.min % 60).padStart(2, '0')}m</b></td>
+                <td><b>${it.cov}%</b> <span class="card-sub">(${it.done}/${it.totalTopics})</span></td>
+                <td><strong class="${(it.netPct ?? 0) >= 70 ? 'txt-green' : (it.netPct ?? 0) >= 45 ? 'txt-gold' : 'txt-red'}">${it.netPct !== null ? it.netPct + '%' : '--'}</strong></td>
+                <td class="card-sub">${it.distortionNote}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
 }
 
 // =========================================================================
@@ -1142,7 +1750,7 @@ function renderHUD() {
 
   const bst = document.getElementById('hud-booster');
   bst.style.display = state.xpBoosterLeft > 0 ? 'inline-flex' : 'none';
-  bst.textContent = `⚡ XP 2x (${state.xpBoosterLeft})`;
+  bst.textContent = `⚡ 2x (${state.xpBoosterLeft})`;
 
   const bpUnclaimed = BATTLE_PASS.filter(b => b.lvl <= info.lvl && !state.claimedBP.includes(b.lvl)).length;
   const bpPill = document.getElementById('nav-bp-pill');
@@ -1151,6 +1759,66 @@ function renderHUD() {
   const dueRev = state.revisions.filter(r => !r.done && r.due <= todayKey()).length;
   const revPill = document.getElementById('nav-rev-pill');
   revPill.textContent = dueRev; revPill.style.display = dueRev ? 'inline-block' : 'none';
+}
+
+function setTodayQueueMode(mode) {
+  todayQueueMode = mode;
+  document.querySelectorAll('[data-qmode]').forEach(b => b.classList.toggle('active', b.dataset.qmode === mode));
+  renderTodayQueueOnly();
+}
+
+function openUnlockablesView() {
+  switchTab('raiox');
+  raioxTier = 'UNLOCKERS';
+  renderRaioX();
+}
+
+function renderTodayQueueOnly() {
+  const qEl = document.getElementById('attack-queue');
+  if (!qEl) return;
+
+  if (todayQueueMode === 'unlockers') {
+    const unlockers = computeTopUnlockers(5);
+    qEl.innerHTML = !unlockers.length
+      ? `<div class="card-sub">Todos os tópicos-base liberados já foram concluídos!</div>`
+      : unlockers.map((item, i) => `
+        <div class="queue-item">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <span class="q-num">${i + 1}</span>
+            <div style="min-width:0">
+              <div class="tags-row">
+                <span style="font-size:0.74rem;font-weight:800;color:${item.subj.color}">${item.subj.short}</span>
+                <span class="badge prereq-unlocked">🔓 Destrava +${item.trail.unlockCount} tópico(s)</span>
+                <span class="meta-muted">~${item.trail.weightedGlobalPct.toFixed(1).replace('.', ',')}% na trilha</span>
+              </div>
+              <div style="font-size:0.86rem;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.topic.name}</div>
+            </div>
+          </div>
+          <button onclick="studyNow('${item.subj.id}','${item.topic.id}')" class="btn btn-primary btn-sm">Destravar ▶</button>
+        </div>`).join('');
+    return;
+  }
+
+  const q = computeQueue();
+  qEl.innerHTML = q.map((item, i) => `
+    <div class="queue-item">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <span class="q-num">${i + 1}</span>
+        <div style="min-width:0">
+          <div class="tags-row">
+            <span style="font-size:0.74rem;font-weight:800;color:${item.subj.color}">${item.subj.short}</span>
+            <span class="badge tier-${item.topic.tier}">Tier ${item.topic.tier}</span>
+            <span class="meta-muted">~${item.prof.globalPct.toFixed(1).replace('.', ',')}% prova</span>
+            ${item.trail.unlockCount > 0 ? `<span class="badge prereq-unlocked" title="Concluir este tópico libera +${item.trail.unlockCount} assuntos">🔓 +${item.trail.unlockCount}</span>` : ''}
+            ${item.isPinned ? `<button onclick="unpinTopic('${item.topic.id}')" class="badge badge-accent" title="Clique para desafixar">📌 Fixado ×</button>` : ''}
+            ${item.hasRev ? '<span class="badge prereq-locked">⏰ Revisão</span>' : ''}
+            ${item.isRisk ? '<span class="badge prereq-locked">⚠️ Risco</span>' : ''}
+          </div>
+          <div style="font-size:0.86rem;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.topic.name}</div>
+        </div>
+      </div>
+      <button onclick="studyNow('${item.subj.id}','${item.topic.id}')" class="btn btn-ghost btn-sm">Estudar ▶</button>
+    </div>`).join('');
 }
 
 function renderToday() {
@@ -1164,31 +1832,24 @@ function renderToday() {
   const resEl = document.getElementById('resume-card');
   if (resEl) {
     resEl.innerHTML = `
-      <div class="row-between">
-        <div>
-          <span class="badge ${goalHit ? 'prereq-unlocked' : 'badge-accent'}">${goalHit ? '✅ Piso Diário Batido' : '⚡ Retomada em 10s'}</span>
-          <h3 class="card-title" style="margin-top:6px">Mínimo Inegociável: ${todayMin} / ${DAILY_MIN_GOAL} min líquidos hoje</h3>
+      <div class="resume-strip">
+        <div style="min-width:0;flex:1">
+          <div class="tags-row">
+            <span class="badge ${goalHit ? 'prereq-unlocked' : 'badge-accent'}">${goalHit ? '✅ Piso Diário Batido' : '⚡ Retomada em 10s'}</span>
+            <span style="font-size:0.88rem;font-weight:800">Meta Diária: ${todayMin} / ${DAILY_MIN_GOAL} min líquidos</span>
+          </div>
+          <div class="pbar" style="margin-top:8px;height:7px">
+            <div class="pbar-fill" style="width:${goalPct}%;background:${goalHit ? 'var(--green)' : 'var(--gold)'}"></div>
+          </div>
+          <div class="resume-meta">
+            <span>📌 Último: <b>${lastS ? `${lastSubj?.short || ''} · ${lastS.topicName.slice(0, 34)}${lastS.topicName.length > 34 ? '...' : ''}` : 'Nenhum'}</b></span>
+            <span>🧠 Revisões: <b style="color:${dueRevs > 0 ? 'var(--red)' : 'var(--green)'}">${dueRevs > 0 ? `${dueRevs} vencendo` : 'Em dia'}</b></span>
+            <span>🛡️ Escudos: <b>${state.shields}/${MAX_SHIELDS}</b></span>
+          </div>
         </div>
         <div class="actions-row">
-          <button onclick="resumeLastSession()" class="btn btn-green btn-sm">▶ ${lastS ? 'Retomar Último' : 'Iniciar Agora'}</button>
-          ${dueRevs > 0 ? `<button onclick="switchTab('revisions')" class="btn btn-danger btn-sm">🧠 ${dueRevs} Revisão(ões)</button>` : ''}
-        </div>
-      </div>
-      <div class="pbar" style="margin-top:10px;height:9px">
-        <div class="pbar-fill" style="width:${goalPct}%;background:${goalHit ? 'var(--green)' : 'var(--gold)'}"></div>
-      </div>
-      <div class="resume-grid">
-        <div class="sub-box">
-          <div class="mini-label">Último Estudo</div>
-          <div style="font-size:0.84rem;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${lastS ? `${lastSubj?.short || ''}: ${lastS.topicName}` : 'Nenhuma sessão ainda'}</div>
-        </div>
-        <div class="sub-box">
-          <div class="mini-label">Revisões Hoje</div>
-          <div style="font-size:0.84rem;font-weight:800;margin-top:3px;color:${dueRevs > 0 ? 'var(--red)' : 'var(--green)'}">${dueRevs > 0 ? `${dueRevs} pendente(s) vencendo` : 'Tudo em dia ✔'}</div>
-        </div>
-        <div class="sub-box">
-          <div class="mini-label">Escudos de Constância</div>
-          <div style="font-size:0.84rem;font-weight:800;margin-top:3px">🛡️ ${state.shields}/${MAX_SHIELDS} <span class="card-sub">(+1 a cada 7d)</span></div>
+          <button onclick="resumeLastSession()" class="btn btn-green btn-sm">▶ ${lastS ? 'Retomar' : 'Iniciar'}</button>
+          ${dueRevs > 0 ? `<button onclick="switchTab('revisions')" class="btn btn-danger btn-sm">🧠 Revisar (${dueRevs})</button>` : ''}
         </div>
       </div>`;
   }
@@ -1207,38 +1868,21 @@ function renderToday() {
     rt.textContent = TIER_CFG[topic.tier].label;
     rt.className = `badge tier-${topic.tier}`;
     document.getElementById('rec-sample').textContent =
-      `· ~${prof.globalPct.toFixed(2).replace('.', ',')}% da prova (${prof.internalPct.toFixed(1).replace('.', ',')}% na matéria${prof.sample > 0 ? ` · ${prof.sample}q` : ''}${topic.simQ > 0 ? ` · ${topic.simQ}q simulado` : ''})`;
+      `· ~${prof.globalPct.toFixed(2).replace('.', ',')}% da prova${prof.sample > 0 ? ` · ${prof.sample}q` : ''}${topic.simQ > 0 ? ` · ${topic.simQ}q sim.` : ''}`;
     document.getElementById('rec-topic').textContent = topic.name;
     document.getElementById('rec-reason').textContent = reason;
 
     const sbBox = document.getElementById('rec-subtopics-box');
     if (topic.subs && topic.subs.length) {
-      sbBox.innerHTML = `<strong>🔥 Subtópicos principais:</strong> ${topic.subs.map(x => `${x.name} (<b>${x.pct.toFixed(1).replace('.', ',')}%</b>)`).join(' · ')}`;
+      sbBox.innerHTML = `<strong>🔥 Subtópicos:</strong> ${topic.subs.map(x => `${x.name} (<b>${x.pct.toFixed(1).replace('.', ',')}%</b>)`).join(' · ')}`;
     } else if (trail.unlockCount > 0) {
-      sbBox.innerHTML = `<strong>🧭 Papel na Trilha:</strong> Concluir esta base desbloqueia <b>${trail.unlockCount} tópico(s)</b> (~${trail.weightedGlobalPct.toFixed(1).replace('.', ',')}% da prova). · ${TIER_CFG[topic.tier].rec}`;
+      sbBox.innerHTML = `<strong>🔓 Impacto na Trilha:</strong> Concluir destrava <b>+${trail.unlockCount} tópico(s)</b> (~${trail.weightedGlobalPct.toFixed(1).replace('.', ',')}% da prova) · ${TIER_CFG[topic.tier].rec}`;
     } else {
-      sbBox.innerHTML = `<strong>💡 Estratégia Cebraspe (C/E):</strong> ${TIER_CFG[topic.tier].rec}`;
+      sbBox.innerHTML = `<strong>💡 Estratégia:</strong> ${TIER_CFG[topic.tier].rec}`;
     }
   }
 
-  document.getElementById('attack-queue').innerHTML = q.map((item, i) => `
-    <div class="queue-item">
-      <div style="display:flex;align-items:center;gap:12px;min-width:0">
-        <span class="q-num">${i+1}</span>
-        <div style="min-width:0">
-          <div class="tags-row">
-            <span style="font-size:0.76rem;font-weight:800;color:${item.subj.color}">${item.subj.short}</span>
-            <span class="badge tier-${item.topic.tier}">Tier ${item.topic.tier}</span>
-            <span class="meta-muted">~${item.prof.globalPct.toFixed(1).replace('.', ',')}% prova${item.trail.unlockCount > 0 ? ` · 🔓+${item.trail.unlockCount}` : ''}</span>
-            <span class="badge prereq-${item.pre.status}">${item.pre.status === 'unlocked' ? '🔓 Liberado' : '⏳ Base em Curso'}</span>
-            ${item.hasRev ? '<span class="badge prereq-locked">⏰ Revisão</span>' : ''}
-            ${item.isRisk ? '<span class="badge prereq-locked">⚠️ Risco C/E</span>' : ''}
-          </div>
-          <div style="font-size:0.88rem;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.topic.name}</div>
-        </div>
-      </div>
-      <button onclick="studyNow('${item.subj.id}','${item.topic.id}')" class="btn btn-ghost btn-sm">Estudar ▶</button>
-    </div>`).join('');
+  renderTodayQueueOnly();
 }
 
 function renderStudySelects() {
@@ -1301,8 +1945,8 @@ function updateSessionPreview() {
     qLbl.textContent = rew.tot === 0
       ? 'Qualidade Líquida (meta ≥ 60% em 10+ questões)'
       : rew.tot < 10
-        ? `Qualidade: ${rew.netPct}% (faça ${10 - rew.tot}+ questões para Acerto Limpo)`
-        : `Qualidade: ${rew.netPct}% (${rew.cleanHit ? 'Critério Cebraspe excelente!' : 'Reduza chutes para bater 60%'})`;
+        ? `Qualidade: ${rew.netPct}% (+${10 - rew.tot}q para Acerto Limpo)`
+        : `Qualidade: ${rew.netPct}% (${rew.cleanHit ? 'Acerto Limpo ativo!' : 'Meta ≥ 60%'})`;
     cBadge.style.display = rew.cleanHit ? 'inline-flex' : 'none';
   }
 
@@ -1317,7 +1961,13 @@ function renderRaioX() {
   ).join('');
 
   const tiers = [
-    ['ALL', 'Todos'], ['UNLOCKED', '🔓 Liberados'], ['S', 'Tier S'], ['A', 'Tier A'], ['B', 'Tier B'], ['C', 'Tier C']
+    ['ALL', 'Todos'],
+    ['UNLOCKERS', '🔓 Destrava Mais'],
+    ['UNLOCKED', '✅ Liberados'],
+    ['S', 'Tier S'],
+    ['A', 'Tier A'],
+    ['B', 'Tier B'],
+    ['C', 'Tier C']
   ];
   document.getElementById('raiox-tier-pills').innerHTML = tiers.map(([k, l]) =>
     `<button class="pill-tab ${k === raioxTier ? 'active' : ''}" onclick="raioxTier='${k}';renderRaioX()">${l}</button>`
@@ -1331,17 +1981,22 @@ function renderRaioX() {
         <div class="card-title" style="color:${subj.color}">${subj.name} — Peso ${subj.weight}% (${subj.block})</div>
         <div class="card-sub">${subj.note}</div>
       </div>
-      <div class="tags-row" style="font-size:0.84rem;font-weight:800">
+      <div class="tags-row" style="font-size:0.82rem;font-weight:800">
         <span>Cobertura: <b class="txt-gold">${sm.cov}%</b> (${sm.done}/${sm.totalTopics})</span>
-        <span>· Nota Líq.: <b class="txt-cyan">${sm.netPct !== null ? sm.netPct + '%' : '--'}</b></span>
+        <span>· Líquida: <b class="txt-cyan">${sm.netPct !== null ? sm.netPct + '%' : '--'}</b></span>
       </div>
     </div>`;
 
-  const filtered = subj.topics.filter(t => {
+  let filtered = subj.topics.filter(t => {
     if (raioxTier === 'ALL') return true;
     if (raioxTier === 'UNLOCKED') return getPrereqStatus(t).status !== 'locked';
+    if (raioxTier === 'UNLOCKERS') return !t.done && getPrereqStatus(t).status !== 'locked' && getDownstreamTrailValue(t.id).unlockCount > 0;
     return t.tier === raioxTier;
   });
+
+  if (raioxTier === 'UNLOCKERS') {
+    filtered = [...filtered].sort((a, b) => getDownstreamTrailValue(b.id).unlockCount - getDownstreamTrailValue(a.id).unlockCount);
+  }
 
   document.getElementById('raiox-topics-list').innerHTML = !filtered.length
     ? `<div class="card" style="text-align:center;color:var(--text-muted)">Nenhum tópico neste filtro.</div>`
@@ -1349,22 +2004,22 @@ function renderRaioX() {
         const tc = TIER_CFG[t.tier];
         const pre = getPrereqStatus(t);
         const prof = getTopicStrategicProfile(subj, t);
+        const trail = !t.done ? getDownstreamTrailValue(t.id) : { unlockCount: 0, directUnlocks: [] };
         const hasSubs = t.subs && t.subs.length > 0;
         const prereqNames = (t.prereqIds || []).map(pid => findTopicGlobal(pid)?.topic.name).filter(Boolean);
         return `
           <div class="topic-card ${pre.status === 'locked' ? 'is-locked-topic' : ''}" id="tc_${t.id}">
             <div class="topic-header ${hasSubs ? 'expandable' : ''}" ${hasSubs ? `onclick="document.getElementById('tc_${t.id}').classList.toggle('open')"` : ''}>
-              <div style="display:flex;align-items:center;gap:12px;min-width:0">
-                <input type="checkbox" ${t.done ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--gold);flex-shrink:0" onclick="event.stopPropagation();toggleTopic('${subj.id}','${t.id}')" />
+              <div style="display:flex;align-items:center;gap:11px;min-width:0">
+                <input type="checkbox" ${t.done ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--gold);flex-shrink:0" onclick="event.stopPropagation();toggleTopic('${subj.id}','${t.id}')" />
                 <div style="min-width:0">
                   <div class="tags-row">
-                    <span class="badge tier-${t.tier}">${tc.label}</span>
-                    ${t.pct ? `<span class="badge badge-accent">${t.pct.toFixed(1).replace('.', ',')}% mat. · ~${prof.globalPct.toFixed(1).replace('.', ',')}% prova</span>` : ''}
-                    ${t.sample > 0 ? `<span class="meta-muted">${t.sample}q</span>` : ''}
-                    ${t.simQ > 0 ? `<span class="meta-muted">· ${t.simQ}q sim.</span>` : ''}
-                    <span class="badge prereq-${pre.status}">${pre.label}</span>
+                    <span class="badge tier-${t.tier}">Tier ${t.tier}</span>
+                    ${t.pct ? `<span class="meta-muted">~${prof.globalPct.toFixed(1).replace('.', ',')}% prova</span>` : ''}
+                    ${trail.unlockCount > 0 ? `<span class="badge prereq-unlocked" title="Concluir libera: ${trail.directUnlocks.join(' | ')}">🔓 Destrava +${trail.unlockCount}</span>` : ''}
+                    ${pre.status === 'locked' ? `<span class="badge prereq-locked">${pre.label}</span>` : ''}
                   </div>
-                  <div style="font-size:0.92rem;font-weight:700;color:${t.done ? 'var(--text-dim)' : 'var(--text-main)'};text-decoration:${t.done?'line-through':'none'};margin-top:4px">${t.name}</div>
+                  <div style="font-size:0.9rem;font-weight:700;color:${t.done ? 'var(--text-dim)' : 'var(--text-main)'};text-decoration:${t.done?'line-through':'none'};margin-top:3px">${t.name}</div>
                 </div>
               </div>
               <div class="actions-row" style="flex-shrink:0">
@@ -1376,8 +2031,8 @@ function renderRaioX() {
             </div>
             ${hasSubs ? `
               <div class="topic-body">
-                ${prereqNames.length ? `<div style="font-size:0.78rem;margin-bottom:6px">🔗 <strong>Pré-requisito:</strong> ${prereqNames.join(' + ')}</div>` : ''}
-                <div class="card-sub" style="margin-bottom:10px">💡 <strong>Estratégia:</strong> ${tc.rec}</div>
+                ${prereqNames.length ? `<div style="font-size:0.76rem;margin-bottom:6px">🔗 <strong>Pré-requisito:</strong> ${prereqNames.join(' + ')}</div>` : ''}
+                <div class="card-sub" style="margin-bottom:8px">💡 ${tc.rec}</div>
                 <div class="stack" style="gap:6px">${t.subs.map(st => `
                   <div class="subtopic-row hot">
                     <div style="font-weight:600">${st.name}</div>
@@ -1397,16 +2052,16 @@ function renderRevisions() {
     .sort((a, b) => a.due.localeCompare(b.due));
 
   document.getElementById('rev-list').innerHTML = !revs.length
-    ? `<div style="text-align:center;padding:32px;color:var(--text-muted)">Nenhuma revisão neste filtro.</div>`
+    ? `<div style="text-align:center;padding:28px;color:var(--text-muted)">Nenhuma revisão neste filtro.</div>`
     : revs.map(rv => {
         const late = !rv.done && rv.due < todayKey();
         return `<div class="queue-item" style="border-color:${late ? 'var(--red)' : 'var(--border)'}">
           <div style="min-width:0">
             <div class="tags-row">
               <span class="badge tier-A">${rv.stage}</span>
-              <span style="font-size:0.76rem;font-weight:700;color:${late ? 'var(--red)' : 'var(--text-muted)'}">${rv.done ? 'Concluída' : fmtBR(rv.due)}</span>
+              <span style="font-size:0.75rem;font-weight:700;color:${late ? 'var(--red)' : 'var(--text-muted)'}">${rv.done ? 'Concluída' : fmtBR(rv.due)}</span>
             </div>
-            <div style="font-size:0.88rem;font-weight:700;margin-top:3px">${rv.topicName}</div>
+            <div style="font-size:0.86rem;font-weight:700;margin-top:3px">${rv.topicName}</div>
           </div>
           ${!rv.done ? `<button onclick="completeRev('${rv.id}')" class="btn btn-green btn-sm">Concluir ✔</button>` : '<span class="txt-green" style="font-weight:800">✔</span>'}
         </div>`;
@@ -1420,19 +2075,19 @@ function renderMissionsAndBP() {
     const ready = m.cur >= m.target;
     const claimed = !!state.claimedMissions[m.key];
     return `
-      <div class="sub-box" style="border-color:${ready && !claimed ? 'var(--gold)' : 'var(--border)'};display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+      <div class="sub-box" style="border-color:${ready && !claimed ? 'var(--gold)' : 'var(--border)'};display:flex;flex-direction:column;justify-content:space-between;gap:9px">
         <div>
-          <div class="row-between" style="font-size:0.74rem;font-weight:800">
+          <div class="row-between" style="font-size:0.73rem;font-weight:800">
             <span class="txt-gold">+${m.xp} XP · +${m.cr} C</span>
             <span class="meta-muted">${Math.min(m.cur, m.target)}/${m.target}</span>
           </div>
-          <div style="font-size:0.9rem;font-weight:800;margin-top:4px">${m.title}</div>
+          <div style="font-size:0.88rem;font-weight:800;margin-top:3px">${m.title}</div>
           <div class="card-sub">${m.desc}</div>
         </div>
         <div>
-          <div class="pbar" style="margin-bottom:10px"><div class="pbar-fill" style="width:${pct}%;background:${ready?'var(--green)':'var(--blue)'}"></div></div>
+          <div class="pbar" style="margin-bottom:8px"><div class="pbar-fill" style="width:${pct}%;background:${ready?'var(--green)':'var(--blue)'}"></div></div>
           ${claimed
-            ? `<div class="txt-green" style="text-align:center;font-size:0.78rem;font-weight:800">✔ Resgatada</div>`
+            ? `<div class="txt-green" style="text-align:center;font-size:0.76rem;font-weight:800">✔ Resgatada</div>`
             : ready
               ? `<button onclick="claimMission('${m.key}',${m.xp},${m.cr},'${m.title}')" class="btn btn-primary btn-sm" style="width:100%">🎁 Resgatar</button>`
               : `<div class="card-sub" style="text-align:center">Em progresso</div>`}
@@ -1452,15 +2107,15 @@ function renderMissionsAndBP() {
     return `
       <div class="bp-card ${unl ? 'rar-' + b.rarity : 'locked'}">
         <div class="row-between">
-          <span style="font-size:0.72rem;font-weight:900" class="txt-gold">TIER ${b.lvl}</span>
-          <span class="txt-${b.rarity}" style="font-size:0.66rem;font-weight:800;text-transform:uppercase">${b.rarity}</span>
+          <span style="font-size:0.7rem;font-weight:900" class="txt-gold">TIER ${b.lvl}</span>
+          <span class="txt-${b.rarity}" style="font-size:0.65rem;font-weight:800;text-transform:uppercase">${b.rarity}</span>
         </div>
-        <div style="text-align:center;padding:8px 0">
-          <div style="font-size:1.9rem;margin-bottom:6px">${icon}</div>
-          <div style="font-size:0.8rem;font-weight:700;min-height:36px">${b.label}</div>
-          <div class="card-sub" style="font-size:0.7rem">${b.xpReq.toLocaleString('pt-BR')} XP</div>
+        <div style="text-align:center;padding:6px 0">
+          <div style="font-size:1.8rem;margin-bottom:5px">${icon}</div>
+          <div style="font-size:0.78rem;font-weight:700;min-height:34px">${b.label}</div>
+          <div class="card-sub" style="font-size:0.68rem">${b.xpReq.toLocaleString('pt-BR')} XP</div>
         </div>
-        ${clm ? `<div class="txt-green" style="text-align:center;font-size:0.76rem;font-weight:800">✔ Resgatado</div>`
+        ${clm ? `<div class="txt-green" style="text-align:center;font-size:0.74rem;font-weight:800">✔ Resgatado</div>`
               : unl ? `<button onclick="claimBP(${b.lvl})" class="btn btn-primary btn-sm" style="width:100%">Resgatar 🎁</button>`
                     : `<div class="card-sub" style="text-align:center">🔒 Bloqueado</div>`}
       </div>`;
@@ -1480,25 +2135,25 @@ function renderTitles() {
     const isEq = eq.subjId === s.id && eq.rankIdx === m.rankIdx;
 
     return `
-      <div class="card rar-${rar}" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+      <div class="card rar-${rar}" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
         <div>
           <div class="row-between">
-            <span style="font-size:0.8rem;font-weight:800;color:${s.color}">${s.short}</span>
+            <span style="font-size:0.78rem;font-weight:800;color:${s.color}">${s.short}</span>
             <span class="badge txt-${rar}" style="background:var(--bg-elevated)">Nível ${m.rankIdx+1}/6 · ${MASTERY_RARITY_LABELS[m.rankIdx]}</span>
           </div>
-          <div class="txt-${rar}" style="font-size:1.2rem;font-weight:900;margin:6px 0">🏅 ${curName}</div>
-          <div class="card-sub" style="margin-bottom:10px">
+          <div class="txt-${rar}" style="font-size:1.15rem;font-weight:900;margin:5px 0">🏅 ${curName}</div>
+          <div class="card-sub" style="margin-bottom:8px">
             ${s.id === 'red' ? `Redações: <b>${m.essays}</b> · Média: <b>${m.avgEssay.toFixed(1)}</b> · ` : `Questões: <b>${m.tot}</b> · Líq.: <b>${m.netPct !== null ? m.netPct+'%' : '--'}</b> · `}
-            Tempo: <b>${Math.floor(m.min/60)}h${m.min%60}m</b> · <b>${m.days}d</b>
+            Tempo: <b>${Math.floor(m.min/60)}h${m.min%60}m</b>
           </div>
-          <div class="row-between card-sub" style="margin-bottom:5px">
+          <div class="row-between card-sub" style="margin-bottom:4px">
             <span>${nxtName ? `Próximo: <b>${nxtName}</b>` : '👑 Maestria Máxima'}</span>
             <span>${m.masteryPts}${m.nxtTh ? ' / ' + m.nxtTh : ''} pts</span>
           </div>
           <div class="pbar"><div class="pbar-fill" style="width:${m.pctNext}%"></div></div>
         </div>
-        <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border)">
-          <span class="card-sub" style="font-size:0.7rem">${track.join(' → ')}</span>
+        <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border)">
+          <span class="card-sub" style="font-size:0.68rem">${track.join(' → ')}</span>
           ${isEq
             ? `<span class="badge prereq-unlocked">✔ No HUD</span>`
             : `<button onclick="equipTitle('${s.id}',${m.rankIdx})" class="btn btn-primary btn-sm">Equipar</button>`}
@@ -1517,7 +2172,7 @@ function renderWardrobe() {
     const it = CATALOG.find(x => x.id === state.equipped[c.id]);
     const itemName = it?.name || '--';
     return `<div class="loadout-item" title="${itemName}">
-      <div class="card-sub" style="font-size:0.68rem">${c.label}</div>
+      <div class="card-sub" style="font-size:0.66rem">${c.label}</div>
       <span class="loadout-value txt-${it?.rarity || 'comum'}">${itemName}</span>
     </div>`;
   }).join('');
@@ -1531,19 +2186,19 @@ function renderWardrobe() {
     const owned = state.owned.includes(it.id);
     const eq = state.equipped[it.cat] === it.id;
     return `
-      <div class="sub-box rar-${it.rarity}" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px">
+      <div class="sub-box rar-${it.rarity}" style="display:flex;flex-direction:column;justify-content:space-between;gap:9px">
         <div>
-          <div class="row-between" style="font-size:0.68rem;font-weight:800;text-transform:uppercase">
+          <div class="row-between" style="font-size:0.66rem;font-weight:800;text-transform:uppercase">
             <span class="txt-${it.rarity}">${it.rarity}</span>
             <span class="card-sub">${it.streakReq ? `🔥 ${it.streakReq}d seguidos` : it.bp ? `Passe Tier ${it.bp}` : 'Inicial'}</span>
           </div>
-          <div style="font-size:0.88rem;font-weight:800;margin-top:4px">${it.name}</div>
+          <div style="font-size:0.86rem;font-weight:800;margin-top:4px">${it.name}</div>
         </div>
         ${owned
-          ? (eq ? `<span class="badge prereq-unlocked" style="justify-content:center;padding:6px">✔ Equipado</span>`
+          ? (eq ? `<span class="badge prereq-unlocked" style="justify-content:center;padding:5px">✔ Equipado</span>`
                 : `<button onclick="buyOrEquip('${it.id}')" class="btn btn-blue btn-sm" style="width:100%">Equipar</button>`)
           : it.streakReq
-            ? `<span class="badge prereq-locked" style="justify-content:center;padding:6px">🔒 Requer ${it.streakReq}d seguidos</span>`
+            ? `<span class="badge prereq-locked" style="justify-content:center;padding:5px">🔒 Requer ${it.streakReq}d seguidos</span>`
             : `<button onclick="buyOrEquip('${it.id}')" class="btn ${state.credits >= it.price ? 'btn-primary' : 'btn-ghost'} btn-sm" style="width:100%">🪙 Comprar (${it.price} C)</button>`}
       </div>`;
   }).join('');
@@ -1567,24 +2222,7 @@ function renderProgress() {
   document.getElementById('an-cov').textContent = `${cov}%`;
   document.getElementById('an-forecast').textContent = rem === 0 ? 'Edital Zerado!' : fmtBR(toKey(addDays(new Date(), daysEst)));
 
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  const txtCol = isLight ? '#0f172a' : '#e2e8f0';
-  const trackCol = isLight ? '#e2e8f0' : '#1e293b';
-
-  const h = state.subjects.length * 30 + 14;
-  let svg = `<svg viewBox="0 0 460 ${h}" style="width:100%;min-width:340px;height:auto" xmlns="http://www.w3.org/2000/svg">`;
-  state.subjects.forEach((s, i) => {
-    const m = getSubjectMetrics(s);
-    const y = i * 30 + 8;
-    const val = m.netPct !== null ? Math.max(0, m.netPct) : 0;
-    const bw = Math.round((val / 100) * 240);
-    svg += `<text x="0" y="${y+12}" fill="${txtCol}" font-size="11" font-weight="700">${s.short}</text>
-      <rect x="115" y="${y+2}" width="240" height="12" rx="6" fill="${trackCol}"/>
-      <rect x="115" y="${y+2}" width="${bw}" height="12" rx="6" fill="${val >= 75 ? '#10b981' : val >= 50 ? '#f59e0b' : '#3b82f6'}"/>
-      <text x="368" y="${y+12}" fill="${txtCol}" font-size="11" font-weight="800">${m.netPct !== null ? m.netPct + '%' : '--'}</text>`;
-  });
-  svg += `</svg>`;
-  document.getElementById('svg-net-chart').innerHTML = svg;
+  renderAnalyticsSuite();
 
   const map = {};
   state.sessions.forEach(s => { const k = s.date.slice(0,10); map[k] = (map[k] || 0) + s.min; });
@@ -1593,7 +2231,7 @@ function renderProgress() {
   for (let i = 83; i >= 0; i--) {
     const k = toKey(addDays(now, -i));
     const m = map[k] || 0;
-    const col = m === 0 ? 'var(--hm-0)' : m < 45 ? '#065f46' : m < 95 ? '#059669' : m < 150 ? '#10b981' : '#f59e0b';
+    const col = m === 0 ? 'var(--hm-0)' : m < 30 ? '#065f46' : m < 75 ? '#059669' : m < 130 ? '#10b981' : '#f59e0b';
     hm += `<div class="hm-cell" style="background:${col}" onmouseenter="document.getElementById('hm-info').textContent='${fmtBR(k)} — ${m} min líquidos'" onclick="document.getElementById('hm-info').textContent='${fmtBR(k)} — ${m} min líquidos'"></div>`;
   }
   document.getElementById('heatmap-grid').innerHTML = hm;
@@ -1605,10 +2243,10 @@ function renderProgress() {
   const curStreak = getStreak();
 
   const milestones = [
-    { icon: '⚖️', title: 'Base de Constitucional', cur: dconBaseDone, target: 3, unit: 'tópicos' },
-    { icon: '✍️', title: '10 Redações Entregues', cur: essaysCount, target: 10, unit: 'redações' },
-    { icon: '🎯', title: '500 Questões Líquidas', cur: Math.max(0, netTotal), target: 500, unit: 'líq.' },
-    { icon: '🔥', title: 'Constância de 14 Dias', cur: curStreak, target: 14, unit: 'dias' }
+    { icon: '⚖️', title: 'Base Constitucional', cur: dconBaseDone, target: 3, unit: 'tópicos' },
+    { icon: '✍️', title: '10 Redações', cur: essaysCount, target: 10, unit: 'redações' },
+    { icon: '🎯', title: '500 Líquidas', cur: Math.max(0, netTotal), target: 500, unit: 'líq.' },
+    { icon: '🔥', title: '14 Dias Seguidos', cur: curStreak, target: 14, unit: 'dias' }
   ];
 
   const mGrid = document.getElementById('milestones-grid');
@@ -1619,12 +2257,12 @@ function renderProgress() {
       return `
         <div class="milestone-card ${done ? 'done' : ''}">
           <div class="row-between">
-            <span style="font-size:1.3rem">${ms.icon}</span>
-            <span class="badge ${done ? 'prereq-unlocked' : 'badge-accent'}">${done ? '✔ Concluído' : `${pct}%`}</span>
+            <span style="font-size:1.15rem">${ms.icon}</span>
+            <span class="badge ${done ? 'prereq-unlocked' : 'badge-accent'}">${done ? '✔ Feito' : `${pct}%`}</span>
           </div>
-          <div style="font-size:0.86rem;font-weight:800">${ms.title}</div>
+          <div style="font-size:0.82rem;font-weight:800">${ms.title}</div>
           <div>
-            <div class="card-sub" style="margin-bottom:5px">${Math.min(ms.cur, ms.target)} / ${ms.target} ${ms.unit}</div>
+            <div class="card-sub" style="margin-bottom:4px;font-size:0.72rem">${Math.min(ms.cur, ms.target)} / ${ms.target} ${ms.unit}</div>
             <div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:${done ? 'var(--green)' : 'var(--gold)'}"></div></div>
           </div>
         </div>`;
@@ -1733,7 +2371,7 @@ function showToast(title, body) {
   const wrap = document.getElementById('toast-wrap');
   const el = document.createElement('div');
   el.className = 'toast';
-  el.innerHTML = `<div style="font-size:0.84rem;font-weight:800">${title}</div><div class="card-sub" style="margin-top:2px">${body}</div>`;
+  el.innerHTML = `<div style="font-size:0.82rem;font-weight:800">${title}</div><div class="card-sub" style="margin-top:2px">${body}</div>`;
   wrap.appendChild(el);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3400);
 }

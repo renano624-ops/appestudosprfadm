@@ -34,8 +34,11 @@
         <button onclick="switchTab('wardrobe')" class="hud-chip chip-gold" title="Créditos PRF">
           🪙 <span id="hud-credits">100</span>
         </button>
-        <div class="hud-chip" title="Dias seguidos de estudo">
+        <div class="hud-chip" title="Dias seguidos de estudo (30m+/dia)">
           🔥 <span id="hud-streak">0d</span>
+        </div>
+        <div class="hud-chip" title="Escudos de Constância (máx. 3 — ganhe +1 a cada 7 dias seguidos)">
+          🛡️ <span id="hud-shields">1/3</span>
         </div>
         <button id="btn-theme" onclick="toggleTheme()" class="btn-icon" title="Alternar Modo Claro / Escuro">☀️ Claro</button>
       </div>
@@ -69,6 +72,8 @@
         </div>
         <button onclick="simulateDemo()" class="btn btn-ghost btn-sm">⚡ Simular Demo</button>
       </div>
+
+      <div id="resume-card" class="card" style="margin-bottom:20px"></div>
 
       <div class="card card-accent" style="margin-bottom:24px">
         <div class="row-between" style="margin-bottom:12px">
@@ -180,6 +185,13 @@
                   <label class="txt-red">✖ Erradas (−1)</label>
                   <input type="number" id="log-wrong" min="0" max="500" value="0" oninput="updateSessionPreview()" />
                 </div>
+              </div>
+              <div class="quality-wrap">
+                <div class="row-between" style="font-size:0.72rem;font-weight:800;margin-bottom:4px">
+                  <span id="log-quality-label" class="meta-muted">Qualidade Líquida (meta ≥ 60% em 10+ questões)</span>
+                  <span id="log-clean-badge" class="badge prereq-unlocked" style="display:none">✨ Acerto Limpo (+30 C)</span>
+                </div>
+                <div class="pbar"><div id="log-quality-bar" class="pbar-fill" style="width:0%"></div></div>
               </div>
             </div>
 
@@ -361,6 +373,14 @@
             <div id="heatmap-grid" class="heatmap-grid"></div>
           </div>
         </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="section-head">
+          <h3 class="card-title">🏆 Marcos do Ciclo & Edital</h3>
+          <p class="card-sub">Conquistas concretas de base, redação, questões líquidas e constância.</p>
+        </div>
+        <div id="milestones-grid" class="grid-4"></div>
       </div>
 
       <div class="card">
